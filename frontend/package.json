@@ -1,0 +1,44 @@
+{
+  "name": "botanical-jobs-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/sample-data.mjs on && next dev",
+    "build": "node scripts/sample-data.mjs off && next build && node scripts/check-build.mjs",
+    "build:demo": "node scripts/sample-data.mjs on && node --env-file=.env.demo node_modules/next/dist/bin/next build",
+    "start": "next start",
+    "lint": "eslint",
+    "types": "next typegen && tsc --noEmit",
+    "api:lint": "redocly lint --config redocly.yaml ../docs/api/openapi.yaml",
+    "api:generate": "node scripts/generate-api.mjs",
+    "api:check": "npm run api:lint && node scripts/generate-api.mjs --check && node scripts/check-contract-change.mjs",
+    "test:contract": "vitest run tests/contract.test.ts",
+    "check": "npm run api:check && npm run types && npm run lint && npm run test:contract",
+    "sample-data:remove": "node scripts/remove-sample-data.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.109.0",
+    "next": "16.5.3",
+    "openapi-fetch": "^0.17.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^2.99.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "msw": "^3.0.13",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

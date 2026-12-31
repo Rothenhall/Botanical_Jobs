@@ -1,0 +1,31 @@
+# Decisions
+
+What was chosen and why, newest last. To change one, add a new entry that says which it replaces.
+
+| # | Decision | Why |
+|---|---|---|
+| 1 | One OpenAPI file is the contract. Types, sample data, tests and the status page follow it | The frontend and backend are built at different times. Both need the same thing to build against |
+| 2 | Each call's status lives in the contract as `x-status`, and that word is the switch | One place to look and one place to change, so the status page can't be wrong |
+| 3 | Sample data answers at the network, using Mock Service Worker | Screens make real calls, so nothing in them changes when the backend arrives |
+| 4 | Next.js and TypeScript in `frontend/` | Asked for by the product owner |
+| 5 | CSS Modules with shared design values, no component library | The design is custom and already finished in plain CSS |
+| 6 | TanStack Query for loading and refreshing data | Status, lists and counts refresh often, and need loading and failed states everywhere |
+| 7 | The page asks for the agent's status every few seconds. No live connection yet | Simple, and good enough for one person watching. Revisit if it feels slow |
+| 8 | The browser calls `/api/jobs` on the app's own address, and Next.js passes it on | No cross-site setup, and sign-in cookies just work |
+| 9 | Undo uses a token on each change, and the backend waits before acting | Sending an application can't be taken back, so undo has to come first |
+| 10 | Job sites such as LinkedIn, Indeed and Naukri are left out of the contract | Parked by the product owner. The mock-up still shows them in places |
+| 11 | The agent never presses Submit twice after an unclear result | A duplicate application harms the person more than a missed one |
+
+## Open questions
+
+Each has a working assumption, so nothing is blocked. The product owner decides.
+
+| Question | Assumed for now | What it affects |
+|---|---|---|
+| Is the code behind the six reported calls kept, or rebuilt? | Kept. Field names are guesses | Formats, photo and `saveProfile` |
+| How do people sign in? | With their Botanical account, by a cookie named `session` | Every call. No sign-in screen is planned |
+| Is the photo used in countries on neither list, such as India or the Netherlands? | Left out | Résumés, and the note on the formats screen |
+| Will `saveFormatPicks` be added to the backend? | Yes | The formats screen |
+| Will there be sharper previews, 952 x 1348 px? | Yes, at the same address | The larger preview |
+| Where do company logos come from? | Nowhere yet. The mock-up uses drawn covers | Every card |
+| How does "Continue manually" reach the agent's own browser session? | It doesn't. The person opens the site themselves | CAPTCHA, sign-in and email-code steps |

@@ -1,0 +1,8 @@
+telemetry: off
+extends: [recommended]
+rules:
+  info-license: off
+  operation-4xx-response: off      # covered by the shared "default" response
+  no-server-example.com: off
+  no-unused-components: error
+  no-required-schema-properties-undefined: error

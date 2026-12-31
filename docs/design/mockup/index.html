@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>botanical.</title>
+<meta name="claude:search" content="Working front-end mock-up of Botanical, a supervision app for an autonomous job application agent. Guided onboarding from a résumé, live view of the current application, a decision queue that clears several blocked applications at once, a pipeline board with drag and drop, a condensed profile, and an agent chat panel that opens beside any page. Covers LinkedIn, Indeed, Naukri and company sites. Dark bento interface. Also: job application tracker, agent dashboard, prototype. Runs on sample data.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main" data-act="skipnav">Skip to content</a>
+<div class="ground" aria-hidden="true"></div>
+<div id="setup" class="setup" hidden></div>
+<div class="app" id="app" hidden>
+  <nav class="side" aria-label="Views"><button type="button" class="agentbtn" data-act="chat" aria-controls="chat" aria-expanded="false"><i class="ring"></i><span>Agent</span></button><div id="nav" class="nav"></div></nav>
+  <header id="bar" class="bar" aria-label="Agent status and controls"></header>
+  <div class="frame">
+    <main id="main" class="main" tabindex="-1"><div id="view" class="view"></div></main>
+    <aside id="drawer" class="drawer" aria-label="Application details" hidden></aside>
+  </div>
+  <aside id="chat" class="chat" aria-label="Chat with the agent" hidden></aside>
+  <footer class="foot">
+    <p>Sample data. <button class="link" data-act="states">See every state</button><button class="link" data-act="moves">Motion guide</button><button class="link" data-act="replay">Replay setup</button><button class="link" data-act="reset">Reset sample data</button></p>
+    <div class="share"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></div>
+  </footer>
+  <nav id="tabs" class="tabs" aria-label="Views"></nav>
+</div>
+<div id="review" class="review" role="group" aria-label="State viewer" hidden></div>
+<dialog id="modal" class="modal" aria-labelledby="modal-title"></dialog>
+<div id="toast" class="toasts" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="agent.js"></script>
+<script src="views.js"></script>
+<script src="results.js"></script>
+<script src="chat.js"></script>
+<script src="formats.js"></script>
+<script src="setup.js"></script>
+<script src="states.js"></script>
+<script src="motion.js"></script>
+<script src="moves.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
