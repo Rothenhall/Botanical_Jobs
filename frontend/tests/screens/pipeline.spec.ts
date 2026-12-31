@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectNoAccessibilityFaults, expectToFit, isPhone, emptyAccount, setCall } from "./help";
+import { expectInPlace, expectNoAccessibilityFaults, expectToFit, isPhone, emptyAccount, setCall } from "./help";
 
 const open = async (page: Page, more = "") => {
   await page.goto(`/pipeline${more}`);
@@ -56,6 +56,7 @@ test.describe("the board", () => {
     await drag(page, "Marlowe Systems", "Interview");
     await expect(page.getByText("Something went wrong on our side. Try again.")).toBeVisible();
     await expect(column(page, "Applied").getByText("Marlowe Systems")).toBeVisible();
+    await expectInPlace(column(page, "Applied").getByRole("listitem").filter({ hasText: "Marlowe Systems" }));
   });
 
   test("the agent's own cards cannot be dragged", async ({ page }) => {

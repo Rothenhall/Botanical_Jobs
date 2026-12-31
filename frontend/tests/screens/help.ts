@@ -11,7 +11,7 @@ interface SampleData { set: (id: string, mode: "error" | "offline" | "slow" | "e
 const sampleData = async (page: Page, run: (data: SampleData) => void) => { await page.waitForFunction("window.sampleData"); return page.evaluate(`(${run})(window.sampleData)`); };
 
 /** Breaks one call while the page is open, or puts it right again with `null` */
-export const setCall = (page: Page, id: string, mode: "error" | "offline" | "slow" | "empty" | null) => page.evaluate(([call, how]) => (window as unknown as { sampleData: SampleData }).sampleData.set(call!, how as null), [id, mode] as const);
+export const setCall = async (page: Page, id: string, mode: "error" | "offline" | "slow" | "empty" | null) => { await page.waitForFunction("window.sampleData"); return page.evaluate(([call, how]) => (window as unknown as { sampleData: SampleData }).sampleData.set(call!, how as null), [id, mode] as const); };
 
 /** Starts over as someone who has just signed up. The page loads again. */
 export const newAccount = (page: Page) => Promise.all([page.waitForEvent("load"), sampleData(page, (data) => data.newAccount())]);
@@ -37,6 +37,9 @@ export const faults = (page: Page) => page.evaluate(() => {
   }
   return found;
 });
+
+/** Nothing is left over from a movement: it is not shifted, shrunk or faded */
+export const expectInPlace = (part: Locator) => expect.poll(() => part.evaluate((it) => { const { transform, opacity } = getComputedStyle(it); return `${transform} ${opacity}`; })).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\)) 1$/);
 
 /** Checks the page as it is now at every size, and lists every size that is wrong */
 export async function expectToFit(page: Page, ready: () => Promise<unknown>) {

@@ -82,7 +82,7 @@ function Stage({ id, column: { list, items, total }, view, waiting, carried, gra
         {!ready ? [0, 1, 2].map((i) => <li key={i} className={styles.waiting}><BoneRow /></li>) : (
           <AnimatePresence mode="popLayout" initial={false}>
             {items.map((a) => (
-              <m.li key={a.id} layout="position" layoutDependency={order} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} exit={{ opacity: 0, x: -SLIDE, scale: 0.97, transition: timing.arrive }} transition={{ ...timing.arrive, layout: timing.list }}>
+              <m.li key={a.id} layout="position" layoutDependency={order} initial={{ opacity: 0, y: 10 }} animate={{ x: 0, scale: 1 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} exit={{ opacity: 0, x: -SLIDE, scale: 0.97, transition: timing.arrive }} transition={{ ...timing.arrive, layout: timing.list }}>
                 <Card application={a} href={view.hrefOf(a.id)} current={view.open === a.id} held={carried?.application.id === a.id} onGrab={a.submittedAt ? grab(a) : undefined} />
               </m.li>
             ))}

@@ -122,6 +122,7 @@ test("fits the window at every size", async ({ page }) => {
 });
 
 test("has no accessibility faults", async ({ page }) => {
+  test.slow(); // five pages in one
   await open(page, "meridian-loop");
   for (const name of ["Prepare", "Timeline", "The job", "Sent"]) { await tab(page, name).click(); await expectNoAccessibilityFaults(page); }
   await open(page, "copperleaf");

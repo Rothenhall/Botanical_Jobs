@@ -19,7 +19,8 @@ export const Rows = <Item extends { id: string }>({ name, items, from, row }: { 
       {items.map((item, i) => (
         <m.li key={item.id} layout="position" layoutDependency={order}
           initial={from ? false : { opacity: 0, y: 10, filter: "blur(3px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { ...timing.content, delay: stepDelay(i), layout: timing.list } }}
+          // All that `exit` changes is here too: a row can come back while it is leaving
+          animate={{ opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", transition: { ...timing.content, delay: stepDelay(i), layout: timing.list } }}
           exit={{ opacity: 0, x: -SLIDE, scale: 0.97, transition: timing.arrive }}>
           {row(item)}
         </m.li>

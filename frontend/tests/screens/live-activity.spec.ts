@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { emptyAccount } from "./help";
+import { expectInPlace, emptyAccount } from "./help";
 
 // Every test starts with a fresh browser, so the sample data starts over each time.
 const list = (page: Page, name: string) => page.getByRole("list", { name, exact: true }).filter({ visible: true });
@@ -33,6 +33,23 @@ test("fits the window at every size, without scrolling", async ({ page }) => {
       }
       return found;
     }), { message: `${width} x ${height}`, timeout: 3000 }).toEqual([]);
+  }
+});
+
+test("rows end up in place on a slow computer, when the space changes while they move", async ({ page }) => {
+  test.skip(isPhone(), "Sizes are set here");
+  test.slow();
+  await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: 5 });
+  for (const pause of [300, 600]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await expect(list(page, "Coming up").getByRole("listitem").first()).toBeVisible({ timeout: 25_000 });
+    await page.waitForTimeout(pause);
+    // The chat takes the third list away, and a wider window brings it back
+    await page.getByRole("button", { name: "Agent", exact: true }).click();
+    await page.setViewportSize({ width: 1720, height: 1000 });
+    await page.waitForTimeout(2_000);
+    for (const row of await list(page, "Coming up").getByRole("listitem").all()) await expectInPlace(row);
   }
 });
 
