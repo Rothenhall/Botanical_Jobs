@@ -1,0 +1,2 @@
+# Same line endings on Windows, Mac and Linux. The checks compare generated files exactly.
+* text=auto eol=lf
