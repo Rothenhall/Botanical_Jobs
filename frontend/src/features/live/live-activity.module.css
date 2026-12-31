@@ -6,14 +6,18 @@
 .needs { grid-area: needs; } .middle { grid-area: middle; } .side { grid-area: side; }
 .phoneTabs, .phoneTitle, .onlyMedium { display: none; }
 
-@container screen (max-width: 1260px) { .side button { padding-inline: 9px; font-size: 14px; } }
+@container screen (max-width: 1260px) {
+  :is(.side, .tabs) button { padding-inline: 9px; font-size: 14px; }
+  .side > header { gap: 2px; padding-inline: 8px 4px; }
+  .side [aria-label="Choose page"] button { width: 30px; padding: 0; }
+}
 
 /* Two lists: the third one joins the middle */
 @container screen (max-width: 1120px) {
   .live { grid: "stage stage" auto "today today" auto "needs middle" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.1fr); }
   .side { display: none; }
   .onlyMedium { display: block; }
-  .tabs button { padding-inline: 10px; font-size: 14px; }
+  .tabs b { display: none; }
 }
 /* One list, chosen above it */
 @container screen (max-width: 680px) {

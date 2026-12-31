@@ -6,7 +6,7 @@
 .joint { position: absolute; z-index: -2; top: calc(var(--step) - var(--radius-frame)); left: var(--tall); width: var(--radius-frame); height: var(--radius-frame); background: radial-gradient(circle at 100% 0, transparent calc(var(--radius-frame) - 0.5px), var(--p1) var(--radius-frame)); }
 .art { position: absolute; z-index: -1; right: 0; bottom: 0; width: 52%; height: 100%; border-radius: 0 0 var(--radius-frame) 0; object-fit: cover; object-position: 60% 6%; mask: linear-gradient(90deg, transparent, #000 26%); pointer-events: none; transition: translate var(--t-glide); }
 
-.copy { display: grid; align-content: center; gap: clamp(10px, 2.2cqh, 20px); width: min(720px, 58%); height: 100%; min-height: inherit; padding: 18px 0 20px 30px; }
+.copy { display: grid; grid-template-columns: minmax(0, 1fr); /* long names are cut short, and don't push the buttons out */ align-content: center; gap: clamp(10px, 2.2cqh, 20px); width: min(720px, 58%); height: 100%; min-height: inherit; padding: 18px 0 20px 30px; }
 .over { display: flex; align-items: center; gap: 14px; min-height: 36px; color: var(--soft); }
 .job { display: flex; align-items: center; gap: 20px; }
 .job > div { min-width: 0; }

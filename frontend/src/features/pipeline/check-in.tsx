@@ -8,6 +8,7 @@ import type { Schemas } from "@/api/client";
 import { queries } from "@/api/queries";
 import { Button } from "@/components/button/button";
 import { Cover } from "@/components/cover/cover";
+import { Bone } from "@/components/skeleton/skeleton";
 import { count, daysSince } from "@/lib/format";
 import { SLIDE, timing } from "@/styles/motion";
 import { FollowUp } from "./follow-up";
@@ -18,12 +19,18 @@ import { useProgress, type Progress } from "./use-progress";
 /** The four things an employer can come back with */
 export const heard: { to: Progress; label: string }[] = [{ to: "reply", label: "Reply" }, { to: "interview", label: "Interview" }, { to: "offer", label: "Offer" }, { to: "rejected", label: "Rejection" }];
 
+/** Who has been quiet for days. The board waits for this too, so that its cards don't move down when the question appears. */
+export const quietOnes = () => queries.applications({ checkIn: true, sort: "submitted", pageSize: 10 });
+
+export const CheckInLoading = () => <div className={styles.checkIn} aria-hidden="true"><Bone width={46} height={46} radius={12} /><p><Bone width="60%" /></p><div><Bone width={210} height={44} radius={22} /></div></div>;
+
 /** Asks about one application that has been quiet. No email is connected, so only the person knows. */
 export function CheckIn() {
-  const list = useQuery(queries.applications({ checkIn: true, sort: "submitted", pageSize: 10 })), checkIn = useCheckIn(), progress = useProgress();
+  const list = useQuery(quietOnes()), checkIn = useCheckIn(), progress = useProgress();
   const [following, setFollowing] = useState<Schemas["Application"] | null>(null);
   const answered = [checkIn, progress].filter((change) => change.isPending).map((change) => change.variables?.application.id);
   const quiet = list.data?.items.find((a) => !answered.includes(a.id));
+  if (list.isPending) return <CheckInLoading />;
   return (
     <>
       <AnimatePresence mode="popLayout" initial={false}>

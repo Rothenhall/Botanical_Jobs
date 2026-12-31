@@ -11,7 +11,7 @@ import { classes } from "@/lib/classes";
 import { land } from "@/lib/fly";
 import { AddJob } from "./add-job";
 import { Board, BoardLoading } from "./board";
-import { CheckIn } from "./check-in";
+import { CheckIn, CheckInLoading } from "./check-in";
 import { Details } from "./details";
 import styles from "./pipeline.module.css";
 import { Results } from "./results/results";
@@ -74,5 +74,5 @@ function Top({ view }: { view: View }) {
 
 /** Shown until the browser knows the address, at the same sizes */
 export const PipelineLoading = () => (
-  <div className={styles.pipeline}><div className={styles.main}><div className={styles.page}><header className={styles.top}><h1>Pipeline</h1><div className={styles.tools} style={{ minHeight: 44 }} /></header><BoardLoading /></div></div></div>
+  <div className={styles.pipeline}><div className={styles.main}><div className={styles.page}><header className={styles.top}><h1>Pipeline</h1><div className={styles.tools} style={{ minHeight: 44 }} /></header><CheckInLoading /><BoardLoading /></div></div></div>
 );

@@ -92,6 +92,6 @@ Everything stops for people who asked for less motion. `play` checks that by its
 1. Read its page in [screens/](screens/README.md) and open it in [the mock-up](design/README.md).
 2. Add its reads to `queries.ts`.
 3. Build it in `features/<name>/`, and render it from its `page.tsx`.
-4. Add browser tests in `tests/screens/`: the main actions, no scrolling at every size, a failure, a new account, and accessibility. `tests/screens/help.ts` has a check for each.
+4. Add browser tests in `tests/screens/`: the main actions, no scrolling at every size, a failure, a new account, and accessibility. `tests/screens/help.ts` has a check for each. Add the screen to `long-text.spec.ts` too, which tries it with long names and big numbers.
 5. Run `npm run check` and `npm run test:screens`.
 6. Set **Built** on its page and in the list of screens.

@@ -38,7 +38,7 @@ export const faults = (page: Page) => page.evaluate(() => {
   return found;
 });
 
-/** Checks the page as it is now at every size */
+/** Checks the page as it is now at every size, and lists every size that is wrong */
 export async function expectToFit(page: Page, ready: () => Promise<unknown>) {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const [width, height] of sizes) {
@@ -46,7 +46,7 @@ export async function expectToFit(page: Page, ready: () => Promise<unknown>) {
     await ready();
     await page.waitForTimeout(150);
     // A row that is on its way out may still be there for a moment
-    await expect.poll(() => faults(page), { message: `${width} x ${height}`, timeout: 3_000 }).toEqual([]);
+    await expect.configure({ soft: true }).poll(() => faults(page), { message: `${width} x ${height}`, timeout: 3_000 }).toEqual([]);
   }
 }
 

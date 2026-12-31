@@ -37,6 +37,7 @@ Every application, by stage.
 - The address holds the view, so a link or a reload shows the same thing: `view` (`list` or `finished`), `show` (`attention` or `today`), `q`, `sort` and `stage`.
 - A narrow page shows one stage at a time. Swiping moves between them.
 - A card that is dragged goes to its new column at once, and back if saving fails. On a touch screen it needs a short hold first. The same change can be made without dragging, in the application's details.
+- The cards wait until it is known whether the page asks **Heard back?**, so they never move under the mouse.
 - **Follow up** appears more than a week after sending.
 - Four columns: Applying, Applied, Reply / Assessment, Interview. Queued jobs are on Live Activity.
 - Each column scrolls on its own.
