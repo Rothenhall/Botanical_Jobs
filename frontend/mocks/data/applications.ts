@@ -5,6 +5,9 @@ const MINUTE = 60_000, HOUR = 60 * MINUTE, DAY = 24 * HOUR;
 const RESUME: Schemas["SourceRef"] = { kind: "source", sourceId: "source-resume", name: "resume_product_2026.pdf" };
 const NOTES: Schemas["SourceRef"] = { kind: "source", sourceId: "source-notes", name: "Pasted notes" };
 
+/** A sensible time of day, some days from today */
+const at = (days: number, hour: number) => { const d = new Date(); d.setDate(d.getDate() + days); d.setHours(Math.floor(hour), (hour % 1) * 60, 0, 0); return d.toISOString(); };
+
 /** An application as the sample stores it: `decisionId` and `checkIn` are worked out when it is read. */
 export type StoredApplication = Omit<Schemas["ApplicationDetail"], "decisionId" | "checkIn"> & {
   stepSince: number;          // when it reached the step it is on
@@ -102,13 +105,13 @@ export function sampleApplications(now: number) {
   sent("Millrace", "Frontend Engineer", 79, 8 * DAY);
   sent("Sundial", "Software Engineer", 72, 9 * DAY);
   const REPLY = "You moved this to Reply / Assessment", INTERVIEW = "You moved this to Interview";
-  sent("Oxbow", "Product Engineer", 91, 5 * DAY, { stage: "reply", note: "Take-home due", dueAt: iso(now + 4 * DAY) }, [DAY, REPLY]);
-  sent("Thornvale", "Frontend Engineer", 84, 7 * DAY, { stage: "reply", note: "Coding test due", dueAt: iso(now + DAY) }, [9 * HOUR, REPLY]);
+  sent("Oxbow", "Product Engineer", 91, 5 * DAY, { stage: "reply", note: "Take-home due", dueAt: at(4, 23) }, [DAY, REPLY]);
+  sent("Thornvale", "Frontend Engineer", 84, 7 * DAY, { stage: "reply", note: "Coding test due", dueAt: at(1, 18) }, [9 * HOUR, REPLY]);
   sent("Lanternfish", "Full-stack Engineer", 80, 6 * DAY, { stage: "reply", note: "Under review" }, [2 * DAY, REPLY]);
-  sent("Meridian Loop", "Product Engineer", 95, 11 * DAY, { stage: "interview", note: "Second round", dueAt: iso(now + 2 * DAY) }, [DAY, INTERVIEW]);
-  sent("Saltmarsh", "AI Product Engineer", 92, 9 * DAY, { stage: "interview", note: "Intro call", dueAt: iso(now + 5 * DAY) }, [3 * DAY, INTERVIEW]);
+  sent("Meridian Loop", "Product Engineer", 95, 11 * DAY, { stage: "interview", note: "Second round", dueAt: at(2, 15) }, [DAY, INTERVIEW]);
+  sent("Saltmarsh", "AI Product Engineer", 92, 9 * DAY, { stage: "interview", note: "Intro call", dueAt: at(5, 11.5) }, [3 * DAY, INTERVIEW]);
   sent("Norwick AI", "Applied AI Engineer", 93, 12 * DAY, { stage: "interview", note: "Waiting for a date" }, [4 * DAY, INTERVIEW]);
-  sent("Foxglove Studio", "Design Engineer", 88, 24 * DAY, { stage: "finished", outcome: "offer", note: "Answer the offer", dueAt: iso(now + 8 * DAY) }, [DAY, "You recorded an offer"]);
+  sent("Foxglove Studio", "Design Engineer", 88, 24 * DAY, { stage: "finished", outcome: "offer", note: "Answer the offer", dueAt: at(8, 18) }, [DAY, "You recorded an offer"]);
   sent("Ironwood", "Software Engineer", 71, 10 * DAY, { stage: "finished", outcome: "rejected" }, [3 * DAY, "You recorded a rejection"]);
   sent("Bluebell", "Frontend Engineer", 74, 14 * DAY, { stage: "finished", outcome: "rejected", note: "Position filled" }, [5 * DAY, "You recorded a rejection"]);
 

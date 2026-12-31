@@ -3,7 +3,7 @@
 Shows what the agent is doing, and stops it if needed.
 
 **Address:** On every page  
-**Built:** not yet
+**Built:** yes, in `src/features/shell`. The agent's ring opens the chat once the chat is built
 
 ## What it shows
 
@@ -31,3 +31,4 @@ Shows what the agent is doing, and stops it if needed.
 
 - Stop all looks different from the other controls and never asks first.
 - Show **Stopping…** until the backend says `stopped`.
+- The status changes as soon as a button is pressed. If the call fails, it goes back and says why.

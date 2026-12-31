@@ -35,3 +35,4 @@ Every application, by stage.
 - Four columns: Applying, Applied, Reply / Assessment, Interview. Queued jobs are on Live Activity.
 - Each column scrolls on its own.
 - The agent moves cards to Applying and Applied. The person moves the rest, because no email is connected.
+- Live Activity links here with `?show=applying` or `?show=today`.

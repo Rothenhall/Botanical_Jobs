@@ -1,0 +1,4 @@
+.soon { color: var(--warn); font-style: normal; }
+.symbol { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: var(--radius-inner); background: var(--p2); }
+.removable { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; height: 100%; transition: opacity var(--t-leave); }
+.removable[data-removing] { opacity: 0.4; }

@@ -55,8 +55,9 @@ When every call is live, run this in `frontend/`:
 npm run sample-data:remove
 ```
 
-It deletes `mocks/`, the marked lines, the commands and the mock library. It refuses while any call isn't live, and lists the ones left. Afterwards:
+It deletes `mocks/`, the marked lines, the commands and the mock library. It also deletes the browser tests in `tests/screens/`, because they rely on the sample. To keep them, first point them at a test account on the real backend. It refuses while any call isn't live, and lists the ones left. Afterwards:
 
 1. Set `API_BASE_URL` wherever `npm run test:contract` runs, including `.github/workflows/check.yml`, because there is no sample data left to test.
 2. Run `npm run check` and `npm run build`.
-3. Delete this page and the links to it.
+3. In `.github/workflows/check.yml`, delete the `screens` job.
+4. Delete this page and the links to it.

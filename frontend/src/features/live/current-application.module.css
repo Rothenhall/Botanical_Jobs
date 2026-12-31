@@ -1,0 +1,52 @@
+/* A panel with a stepped corner: a low wide shape, a tall one on the left, and a curve where they meet */
+.stage { --step: 38px; --tall: 56%; grid-area: stage; position: relative; isolation: isolate; min-height: clamp(236px, 35cqh, 330px); }
+.stage::before, .stage::after { content: ""; position: absolute; z-index: -2; border-radius: var(--radius-frame); background: var(--p1); }
+.stage::before { inset: var(--step) 0 0; }
+.stage::after { top: 0; left: 0; width: var(--tall); height: 110px; }
+.joint { position: absolute; z-index: -2; top: calc(var(--step) - var(--radius-frame)); left: var(--tall); width: var(--radius-frame); height: var(--radius-frame); background: radial-gradient(circle at 100% 0, transparent calc(var(--radius-frame) - 0.5px), var(--p1) var(--radius-frame)); }
+.art { position: absolute; z-index: -1; right: 0; bottom: 0; width: 52%; height: 100%; border-radius: 0 0 var(--radius-frame) 0; object-fit: cover; object-position: 60% 6%; mask: linear-gradient(90deg, transparent, #000 26%); pointer-events: none; }
+
+.copy { display: grid; align-content: center; gap: clamp(10px, 2.2cqh, 20px); width: min(720px, 58%); height: 100%; min-height: inherit; padding: 18px 0 20px 30px; }
+.over { display: flex; align-items: center; gap: 14px; min-height: 36px; color: var(--soft); }
+.job { display: flex; align-items: center; gap: 20px; }
+.job > div { min-width: 0; }
+.cover { flex: none; width: clamp(68px, 12cqh, 96px); height: clamp(68px, 12cqh, 96px); border-radius: 20px; }
+.copy h2 { overflow: hidden; min-height: 1.13em; text-overflow: ellipsis; padding-bottom: 0.08em; font-size: clamp(34px, 6.4cqh, 54px); line-height: 1.05; letter-spacing: -0.035em; }
+.job h2 { white-space: nowrap; }
+.job p { display: flex; align-items: center; gap: 2px 16px; min-height: 22px; margin-top: 4px; }
+.role { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.score { flex: none; color: var(--soft); }
+.lead { max-width: 50ch; color: var(--soft); font-size: 16px; }
+
+.track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-width: 600px; padding: 0; list-style: none; color: var(--soft); font-size: 13px; line-height: 1.3; }
+.track i { position: relative; display: block; overflow: hidden; height: 5px; margin-bottom: 8px; border-radius: 3px; background: #3a3b41; }
+.track i::after { content: ""; position: absolute; inset: 0; border-radius: 3px; background: #fff; transform: scaleX(0); transform-origin: 0; transition: transform var(--t-gauge); }
+.track [data-past] i::after { transform: none; }
+.track [aria-current] { color: #fff; }
+.track [aria-current] i::after { transform: scaleX(0.5); background: var(--soft); }
+/* No one knows how long a step takes, so the light passes through instead of pretending to fill up */
+.track[data-moving] [aria-current] i::after { background: linear-gradient(90deg, transparent, #fff, transparent); animation: pass 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+@keyframes pass { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.now { padding-right: 10px; font-weight: 500; }
+
+@container screen (max-width: 940px) { .copy { width: 62%; padding-left: 24px; } .art { width: 42%; } }
+@container screen (max-width: 680px) {
+  .stage { min-height: 0; }
+  .stage::before { inset: 0; } .stage::after, .joint { display: none; }
+  .copy { width: 100%; padding: 12px 14px 14px; gap: 11px; }
+  .art { top: 0; bottom: auto; width: 46%; height: 56%; border-radius: 0 var(--radius-frame) 0 0; opacity: 0.55; mask: linear-gradient(200deg, #000 30%, transparent 75%); }
+  .job { gap: 13px; } .cover { width: 54px; height: 54px; border-radius: 15px; }
+  .copy h2 { font-size: 29px; }
+  .track { gap: 4px; } .track li:not([aria-current]) { color: transparent; }
+  .now { display: none; }
+  .actions > * { flex: 1; padding-inline: 12px; font-size: 14px; }
+}
+@media (min-width: 700px) and (max-height: 780px) { .copy { gap: 9px; padding-block: 12px 14px; } .stage { min-height: 236px; } }
+@media (min-width: 700px) and (max-height: 700px) {
+  .stage { --step: 24px; min-height: 196px; }
+  .copy { gap: 7px; padding-block: 6px 12px; } .over { min-height: 30px; } .copy h2 { font-size: 32px; }
+  .cover { width: 56px; height: 56px; border-radius: 15px; } .job p { margin-top: 0; }
+  .now { display: none; } .actions > * { min-height: 38px; }
+}

@@ -1,0 +1,31 @@
+.today { grid-area: today; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.tile {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(92px, 14cqh, 122px); padding: 15px 18px;
+  border-radius: var(--radius-frame); background: radial-gradient(circle at 92% 105%, var(--glow), transparent 62%) var(--p1); line-height: 1.25; text-decoration: none; transition: scale var(--t-press);
+}
+.tile:active { scale: 0.98; }
+.tile:focus-visible { outline-offset: -2px; }
+.tile b { font-size: 36px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.tile > span { max-width: 64%; color: #d5d5d6; }
+.tile img { position: absolute; right: -20px; bottom: -24px; transition: transform var(--t-glide); }
+@media (hover: hover) { .tile:hover img { transform: translate(-8px, -8px) rotate(-5deg); } }
+.short { display: none; }
+.play { --glow: #213a86; } .hand { --glow: #7a1f1a; } .ask { --glow: #7d4f0e; } .done { --glow: #125c3e; }
+.failed { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: clamp(92px, 14cqh, 122px); padding: 15px 20px; border-radius: var(--radius-frame); background: var(--p1); color: var(--soft); }
+
+@container screen (max-width: 680px) {
+  .today { gap: 6px; }
+  .tile, .failed { min-height: 84px; }
+  .tile { padding: 11px 6px 10px 10px; border-radius: 20px; }
+  .tile b { font-size: 25px; }
+  .tile > span { max-width: none; font-size: 13px; line-height: 1.2; }
+  .tile img { top: -12px; right: -14px; bottom: auto; width: 56px; height: 56px; }
+  .long { display: none; } .short { display: inline; }
+}
+@media (min-width: 700px) and (max-height: 780px) { .tile, .failed { min-height: 84px; } }
+@media (min-width: 700px) and (max-height: 700px) {
+  .tile { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; min-height: 58px; padding: 8px 14px; }
+  .tile b { font-size: 28px; }
+  .tile > span { max-width: 84px; font-size: 14px; }
+  .tile img { right: -16px; bottom: -18px; width: 72px; height: 72px; }
+}

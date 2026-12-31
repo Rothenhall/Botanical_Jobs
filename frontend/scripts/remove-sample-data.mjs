@@ -24,12 +24,12 @@ const clean = (dir) => {
 clean("src"); clean("tests");
 
 // 2. Files that only serve the sample data
-for (const path of ["mocks", "public/_sample", "public/mockServiceWorker.js", ".env.demo", ".env.development", ".env.production", "scripts/sample-data.mjs", "scripts/check-build.mjs", "scripts/remove-sample-data.mjs"]) rmSync(path, { recursive: true, force: true });
+for (const path of ["mocks", "public/_sample", "public/mockServiceWorker.js", ".env.demo", ".env.development", ".env.production", "scripts/sample-data.mjs", "scripts/check-build.mjs", "scripts/remove-sample-data.mjs", "tests/screens", "playwright.config.ts"]) rmSync(path, { recursive: true, force: true });
 
 // 3. Commands and the mock library
 const file = JSON.parse(readFileSync("package.json", "utf8"));
 Object.assign(file.scripts, { dev: "next dev", build: "next build" });
-delete file.scripts["build:demo"]; delete file.scripts["sample-data:remove"];
+delete file.scripts["build:demo"]; delete file.scripts["test:screens"]; delete file.scripts["sample-data:remove"];
 writeFileSync("package.json", `${JSON.stringify(file, null, 2)}\n`);
-execFileSync("npm", ["uninstall", "msw"], { stdio: "inherit", shell: process.platform === "win32" });
+execFileSync("npm", ["uninstall", "msw", "@playwright/test", "@axe-core/playwright"], { stdio: "inherit", shell: process.platform === "win32" });
 console.log("Sample data removed. Run `npm run check` with API_BASE_URL set, then `npm run build`.");

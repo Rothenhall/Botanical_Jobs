@@ -24,6 +24,7 @@ Open http://localhost:3000. It runs on sample data, so it needs no backend.
 |---|---|
 | `npm run dev` | Runs the app. Sample data answers every call that isn't live yet |
 | `npm run check` | Every check: contract, types, code style, and all calls against the contract |
+| `npm run test:screens` | Opens the app in a real browser and uses it, on a desktop and a phone. The first time, run `npx playwright install chromium` |
 | `npm run build` | The real version. Fails if any sample data is inside |
 | `npm run build:demo` | A version with sample data, for showing people |
 | `npm run api:generate` | Updates the code after the contract changes |

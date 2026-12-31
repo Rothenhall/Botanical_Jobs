@@ -13,17 +13,21 @@
     "api:generate": "node scripts/generate-api.mjs",
     "api:check": "npm run api:lint && node scripts/generate-api.mjs --check && node scripts/check-contract-change.mjs",
     "test:contract": "vitest run tests/contract.test.ts",
+    "test:screens": "npm run build:demo && playwright test",
     "check": "npm run api:check && npm run types && npm run lint && npm run test:contract",
     "sample-data:remove": "node scripts/remove-sample-data.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.109.0",
+    "motion": "^15.1.0",
     "next": "16.5.3",
     "openapi-fetch": "^0.17.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63.0",
     "@redocly/cli": "^2.99.0",
     "@types/node": "^22.20.8",
     "@types/react": "^19",

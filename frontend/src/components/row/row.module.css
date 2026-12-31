@@ -1,0 +1,11 @@
+.row { display: flex; align-items: center; gap: 14px; height: 100%; padding: 0 12px; border-radius: var(--radius-panel); color: var(--soft); font-size: 14px; line-height: 1.35; text-decoration: none; }
+.link { transition: background-color var(--t-hoverOut), scale var(--t-press); }
+@media (hover: hover) { .link:hover { background: var(--tint); transition: background-color var(--t-hoverIn), scale var(--t-press); } }
+.link:active { scale: 0.985; }
+.link:focus-visible { outline-offset: -2px; }
+.text { flex: 1; min-width: 0; display: grid; }
+.text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text b { color: var(--ink); font-size: 15px; font-weight: 500; }
+.text .sentence { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; font-weight: 400; }
+.aside { flex: none; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.warn .sentence, .warn .aside { color: var(--warn); }

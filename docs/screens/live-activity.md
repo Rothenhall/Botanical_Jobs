@@ -3,16 +3,17 @@
 The first page: what the agent is doing now, and what needs you.
 
 **Address:** `/`  
-**Built:** not yet
+**Built:** yes, in `src/features/live`
 
 ## What it shows
 
 | Part | Call |
 |---|---|
-| Current application | `getAgent`, `getApplication` |
+| Current application | `getAgent`, and `listApplications` with `stage=applying`. Those with a `decisionId` are left out, because they wait for the person |
 | Four counts | `getOverview` |
 | Recent activity | `listActivity` |
 | Up next | `listApplications` with `stage=queued&sort=next` |
+| Sent today | `listApplications` with `submitted=today` |
 | Coming up | `listApplications` with `due=true&sort=due` |
 | Needs you preview | `listDecisions` |
 
@@ -33,4 +34,6 @@ The first page: what the agent is doing now, and what needs you.
 
 ## Rules
 
-- Counts are links: manual steps and questions open Needs Attention, submitted opens today's list.
+- Counts are links. **Manual steps** adds `manualSteps` and `awaitingApproval`, and opens `/attention?show=steps`. **Unanswered questions** opens `/attention?show=questions`. **Applying now** and **Submitted today** open `/pipeline?show=applying` and `/pipeline?show=today`.
+- Wide screens show three lists, narrower ones two, and phones one at a time. A hidden list makes no calls.
+- No one knows how long a step takes, so its bar moves without filling up.

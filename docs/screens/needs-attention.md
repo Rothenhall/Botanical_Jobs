@@ -37,3 +37,4 @@ One decision at a time: the list on the left, the full problem on the right.
 - Opening the employer's site doesn't close the decision.
 - Keys: J and K move, 1 to 3 pick a quick reply.
 - Keep a half-written answer when the person moves away.
+- Other screens link here with `?show=questions`, `?show=steps` (manual steps and approvals) or `?decision=<id>`.

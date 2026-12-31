@@ -1,0 +1,8 @@
+@property --ring-angle { syntax: "<angle>"; inherits: false; initial-value: 210deg; }
+.ring {
+  display: block; flex: none; border-radius: 50%;
+  background: conic-gradient(from var(--ring-angle), #fff, #4b4d55 18%, #16171b 34%, #d9dbe2 52%, #ff8d68 62%, #22242a 76%, #fff);
+  mask: radial-gradient(circle closest-side, transparent 57%, #000 60%);
+}
+.turning { animation: ring-turn 5s linear infinite; }
+@keyframes ring-turn { to { --ring-angle: 570deg; } }

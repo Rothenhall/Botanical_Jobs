@@ -15,6 +15,11 @@ What was chosen and why, newest last. To change one, add a new entry that says w
 | 9 | Undo uses a token on each change, and the backend waits before acting | Sending an application can't be taken back, so undo has to come first |
 | 10 | Job sites such as LinkedIn, Indeed and Naukri are left out of the contract | Parked by the product owner. The mock-up still shows them in places |
 | 11 | The agent never presses Submit twice after an unclear result | A duplicate application harms the person more than a missed one |
+| 12 | Motion, for movement CSS can't do: springs, lists that make room, things that leave | Its spring settings match the approved design's one for one. Everything else stays in CSS |
+| 13 | Lists ask the backend for exactly as many rows as fit | The page never scrolls, and no list loads more than it shows |
+| 14 | Browser tests run on the demo version, on a desktop and a phone | They check what a person sees, and need no backend |
+| 15 | Each application gets a drawn cover, chosen from its id | The backend has no logos. Two covers from the mock-up were left out because they looked like real companies' logos |
+| 16 | "Manual steps" on Live Activity counts applications waiting for an OK too | Both are things only the person can do, and new accounts start with every application waiting for an OK |
 
 ## Open questions
 

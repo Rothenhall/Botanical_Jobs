@@ -1,0 +1,26 @@
+.button {
+  --fill: var(--p3); --fill-hover: #3a3b42; --text: var(--ink);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 44px; padding: 9px 18px; border: 0; border-radius: 22px;
+  background: var(--fill); color: var(--text);
+  font-size: 15px; font-weight: 500; line-height: 1.2; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: color var(--t-hoverIn), scale var(--t-press);
+}
+/* The hover colour grows from where the cursor came in. See HoverOrigin. */
+.button::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; background: var(--fill-hover);
+  clip-path: circle(0 at var(--from-x, 50%) var(--from-y, 50%)); transition: clip-path var(--t-content);
+}
+@media (hover: hover) { .button:hover:not(:disabled)::before { clip-path: circle(150% at var(--from-x, 50%) var(--from-y, 50%)); } }
+.button:active:not(:disabled) { scale: 0.97; }
+.button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.primary { --fill: #fff; --fill-hover: #d9dadd; --text: #0a0a0b; }
+.danger { --fill: #43181a; --fill-hover: #c5352b; --text: #ff9b90; }
+.outline { --fill: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.round { --fill: transparent; --text: var(--soft); flex: none; width: 44px; padding: 0; border-radius: 50%; }
+@media (hover: hover) { .danger:hover:not(:disabled), .round:hover:not(:disabled) { color: #fff; } }
+
+.spinner { width: 20px; height: 20px; flex: none; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: turn 0.8s linear infinite; }
+@keyframes turn { to { rotate: 1turn; } }

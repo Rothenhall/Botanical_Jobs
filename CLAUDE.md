@@ -20,10 +20,12 @@ Details and examples: [docs/api/README.md](docs/api/README.md).
 
 ## Frontend
 
+- [docs/FRONTEND.md](docs/FRONTEND.md) says where things go and which shared pieces to use. Follow it before adding a new one.
 - Read `frontend/AGENTS.md` before writing Next.js code. This version differs from older ones.
 - Screens call the backend only through `src/api/client.ts`. No `fetch` anywhere else.
 - Nothing in `src/` may mention sample data, except the one line marked `@sample-data` in `src/api/client.ts`. Never put made-up data in a component.
 - Every screen handles loading, empty and failed. `docs/screens/` lists the states.
+- After changing a screen, run `npm run test:screens`.
 - Use the names in `src/styles/tokens.css` for colours, sizes and timings. Use CSS Modules.
 - The approved design is `docs/design/mockup`. Match how it looks and behaves. Don't copy its code.
 - Files under `src/api/generated/`, and `docs/api/STATUS.md`, are generated. Don't edit them.

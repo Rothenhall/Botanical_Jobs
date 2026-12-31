@@ -6,7 +6,7 @@ import { Providers } from "./providers";
 const onest = Onest({ variable: "--font-onest", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "botanical.",
+  title: { default: "botanical.", template: "%s · botanical." },
   description: "Your agent finds jobs that fit, fills in the forms and sends them.",
 };
 export const viewport: Viewport = { themeColor: "#050506" };

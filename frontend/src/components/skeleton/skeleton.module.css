@@ -1,0 +1,4 @@
+.bone { display: block; flex: none; max-width: 100%; background: linear-gradient(90deg, var(--p2) 30%, var(--p3) 50%, var(--p2) 70%) 0 0 / 300% 100%; animation: shimmer 1.6s linear infinite; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+.row { display: flex; align-items: center; gap: 14px; height: 100%; padding: 0 12px; }
+.row > span { flex: 1; display: grid; gap: 9px; }

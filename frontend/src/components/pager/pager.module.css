@@ -1,0 +1,5 @@
+.pager { display: flex; align-items: center; color: var(--soft); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.arrow { width: 36px; min-height: 36px; }
+.arrow:disabled { opacity: 0.25; }
+/* Easier to hit with a finger, without looking bigger */
+@media (pointer: coarse) { .pager { margin-block: -4px; } .arrow { width: 44px; min-height: 44px; } }

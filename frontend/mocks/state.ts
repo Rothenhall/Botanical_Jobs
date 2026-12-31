@@ -4,7 +4,7 @@ import { commonFacts, sampleProfile } from "./data/profile";
 import type { Schemas } from "./types";
 
 const KEY = "botanical-sample";
-const VERSION = 1; // raise it when the shape below changes, so old copies are thrown away
+const VERSION = 2; // raise it when the shape below changes, so old copies are thrown away
 const DAY = 86_400_000;
 export const UNDO_MS = 8000;
 
@@ -14,9 +14,11 @@ export const newId = (kind: string) => `${kind}-${Math.random().toString(36).sli
 
 function sample() {
   const now = Date.now(), { applications, decisions } = sampleApplications(now);
+  const companies = (ids: string[]) => { const all = applications.filter((a) => ids.includes(a.id)).map((a) => a.company); return `${all.join(" and ")} ${all.length > 1 ? "need" : "needs"} you`; };
   const activity: Schemas["ActivityEvent"][] = [
     ...applications.filter((a) => a.submittedAt).map((a): Schemas["ActivityEvent"] => ({ id: `event-sent-${a.id}`, at: a.submittedAt!, kind: "submitted", text: a.submittedBy === "you" ? `You recorded the ${a.company} application as submitted` : `Submitted ${a.role} application at ${a.company}`, applicationId: a.id, decisionId: null })),
-    ...decisions.map((d): Schemas["ActivityEvent"] => ({ id: `event-${d.id}`, at: d.stoppedAt, kind: d.kind === "question" ? "question" : "stopped", text: d.title, applicationId: d.applicationIds[0], decisionId: d.id })),
+    ...decisions.map((d): Schemas["ActivityEvent"] => ({ id: `event-${d.id}`, at: d.stoppedAt, kind: d.kind === "question" ? "question" : "stopped", text: `${companies(d.applicationIds)}: ${d.title}`, applicationId: d.applicationIds[0], decisionId: d.id })),
+    ...applications.filter((a) => a.stage === "applying").map((a): Schemas["ActivityEvent"] => ({ id: `event-started-${a.id}`, at: a.timeline.find((x) => x.text === "Started applying")?.at ?? a.updatedAt, kind: "started", text: `Started applying for ${a.role} at ${a.company}`, applicationId: a.id, decisionId: null })),
     { id: "event-found", at: iso(now - 31 * 60_000), kind: "found", text: "Found 18 roles and lined up 5", applicationId: null, decisionId: null },
   ];
   return {

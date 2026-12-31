@@ -1,0 +1,28 @@
+.live {
+  display: grid; height: 100%; min-height: 470px; gap: var(--gap);
+  grid: "stage stage stage" auto "today today side" auto "needs middle side" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.15fr) minmax(330px, 0.8fr);
+}
+.needs, .middle, .side { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-radius: var(--radius-frame); background: var(--p1); }
+.needs { grid-area: needs; } .middle { grid-area: middle; } .side { grid-area: side; }
+.phoneTabs, .phoneTitle, .onlyMedium { display: none; }
+
+@container screen (max-width: 1260px) { .side button { padding-inline: 9px; font-size: 14px; } }
+
+/* Two lists: the third one joins the middle */
+@container screen (max-width: 1120px) {
+  .live { grid: "stage stage" auto "today today" auto "needs middle" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.1fr); }
+  .side { display: none; }
+  .onlyMedium { display: block; }
+  .tabs button { padding-inline: 10px; font-size: 14px; }
+}
+/* One list, chosen above it */
+@container screen (max-width: 680px) {
+  .live { grid: "stage" auto "today" auto "tabs" auto "list" minmax(0, 1fr) / minmax(0, 1fr); min-height: 440px; gap: 6px; }
+  .phoneTabs { grid-area: tabs; display: flex; }
+  .phoneTabs button { padding-inline: 6px; font-size: 14px; }
+  .needs, .middle { grid-area: list; }
+  .live[data-phone="needs"] .middle, .live[data-phone="middle"] .needs { display: none; }
+  .phoneTitle { display: block; }
+  .tabs { display: none; }
+}
+@media (min-width: 700px) and (max-height: 700px) { .live { min-height: 0; } }
