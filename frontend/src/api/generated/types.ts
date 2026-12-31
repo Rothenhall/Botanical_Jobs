@@ -439,7 +439,7 @@ export interface paths {
         /**
          * Say a manual step is done
          * @description For a CAPTCHA, sign-in, email code or failed upload: the agent continues from where it stopped.
-         *     For `unconfirmed`: the person checked and the application did arrive, so it is recorded as submitted.
+         *     For `unconfirmed`: the person checked. If it arrived, it is recorded as submitted. If it did not, the agent submits it once more after `undo.until`.
          */
         post: operations["clearManualStep"];
         delete?: never;
@@ -2136,6 +2136,8 @@ export interface operations {
                 "application/json": {
                     /** @description The code from the email. Needed for `email_code`, otherwise `null`. */
                     code: string | null;
+                    /** @description Whether the employer has the application. Needed for `unconfirmed`, otherwise `null`. */
+                    arrived: boolean | null;
                 };
             };
         };

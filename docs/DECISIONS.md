@@ -20,6 +20,10 @@ What was chosen and why, newest last. To change one, add a new entry that says w
 | 14 | Browser tests run on the demo version, on a desktop and a phone | They check what a person sees, and need no backend |
 | 15 | Each application gets a drawn cover, chosen from its id | The backend has no logos. Two covers from the mock-up were left out because they looked like real companies' logos |
 | 16 | "Manual steps" on Live Activity counts applications waiting for an OK too | Both are things only the person can do, and new accounts start with every application waiting for an OK |
+| 17 | Needs Attention loads every open decision in one call | The counts, the time left and what comes next need the whole list, and it is short |
+| 18 | The person can say an unclear submission did not arrive | Before, that job was stuck. Only the person can allow a second try, so rule 11 still holds |
+| 19 | Half-written answers are kept in the browser tab, not the backend | They survive moving away and a reload, and need no extra call |
+| 20 | Stop is sent again when an earlier command is still on its way | A slow Resume could arrive after Stop and switch the agent back on |
 
 ## Open questions
 

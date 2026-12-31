@@ -30,5 +30,6 @@ Shows what the agent is doing, and stops it if needed.
 ## Rules
 
 - Stop all looks different from the other controls and never asks first.
+- Stop wins. It is sent at once, and once more if an earlier command was still on its way.
 - Show **Stopping…** until the backend says `stopped`.
 - The status changes as soon as a button is pressed. If the call fails, it goes back and says why.

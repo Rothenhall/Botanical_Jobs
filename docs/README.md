@@ -2,6 +2,7 @@
 
 | I want to | Read |
 |---|---|
+| Know what is built and what comes next | [PROGRESS.md](PROGRESS.md) |
 | See or change what a call sends and returns | [api/openapi.yaml](api/openapi.yaml), the contract |
 | Know how to add, change or delete a call | [api/README.md](api/README.md) |
 | See which calls are real and which use sample data | [api/STATUS.md](api/STATUS.md) |

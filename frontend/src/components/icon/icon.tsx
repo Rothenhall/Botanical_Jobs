@@ -16,6 +16,8 @@ const shapes = {
   close: <><path d="M6 6l12 12M18 6 6 18"/></>,
   search: <><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></>,
   file: <><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4"/></>,
+  check: <><path d="m5 12.5 4.5 4.5L19 7.5"/></>,
+  download: <path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof shapes;

@@ -61,6 +61,21 @@ test("pauses, resumes and stops the agent", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Stop all" })).toBeDisabled();
 });
 
+test("Stop wins over a Resume that arrives late", async ({ page }) => {
+  test.setTimeout(45_000);
+  await page.goto("/?sample=resumeAgent:slow"); // it arrives after 5 seconds
+  await page.getByRole("button", { name: "Pause" }).click();
+  await expect(page.getByText("Paused", { exact: true }).first()).toBeVisible();
+  const arrived = page.waitForResponse(/agent\/resume/);
+  await page.getByRole("button", { name: "Resume" }).click();
+  await page.getByRole("button", { name: "Stop all" }).click();
+  await arrived;
+  await page.waitForTimeout(1500);
+  await expect(page.getByText("Stopped", { exact: true })).toBeVisible({ timeout: 8_000 });
+  await page.waitForTimeout(5000); // and it stays stopped
+  await expect(page.getByText("Stopped", { exact: true })).toBeVisible();
+});
+
 test("says why a control did not work, and puts the status back", async ({ page }) => {
   await page.goto("/?sample=pauseAgent:error");
   await page.getByRole("button", { name: "Pause" }).click();

@@ -118,9 +118,13 @@ const tests: Record<OperationId, () => Promise<unknown>> = {
   },
   clearManualStep: async () => {
     const email = await decision("manual", (d) => d.step === "email_code"), unsure = await decision("manual", (d) => d.step === "unconfirmed");
-    await call("clearManualStep", { params: { id: email.id }, json: { code: null }, expect: 422 });
-    await call("clearManualStep", { params: { id: email.id }, json: { code: "123456" } });
-    expect((await call("clearManualStep", { params: { id: unsure.id }, json: { code: null } })).applications[0]).toMatchObject({ stage: "applied" });
+    await call("clearManualStep", { params: { id: email.id }, json: { code: null, arrived: null }, expect: 422 });
+    await call("clearManualStep", { params: { id: email.id }, json: { code: "123456", arrived: null } });
+    await call("clearManualStep", { params: { id: unsure.id }, json: { code: null, arrived: null }, expect: 422 });
+    const again = await call("clearManualStep", { params: { id: unsure.id }, json: { code: null, arrived: false } });
+    expect(again.applications[0]).toMatchObject({ stage: "applying", decisionId: null }); // to be sent once more
+    await call("undoChange", { params: { token: again.undo.token } });
+    expect((await call("clearManualStep", { params: { id: unsure.id }, json: { code: null, arrived: true } })).applications[0]).toMatchObject({ stage: "applied" });
   },
   approveSubmission: async () => {
     const d = await decision("review"), { applications, undo } = await call("approveSubmission", { params: { id: d.id }, json: { alwaysSend: false } });

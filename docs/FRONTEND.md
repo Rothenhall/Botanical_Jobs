@@ -7,6 +7,7 @@ frontend/src/
   features/     One folder for each screen: its parts, its styles, its logic
     shell/      The app frame: top bar, agent controls, navigation
     live/       Live Activity
+    attention/  Needs Attention
   components/   Pieces any screen can use. They know nothing about jobs or the API
   api/          The only way to the backend
   lib/          Small helpers: addresses, dates, numbers
@@ -22,6 +23,7 @@ frontend/src/
 | Read | `useQuery(queries.overview())`, from `src/api/queries.ts`. Every read is listed there once, so screens share answers |
 | Make a change that can be undone | `useChange({ run, done })`, from `src/api/use-change.ts`. It shows the message with Undo, and refreshes the page |
 | Control the agent | `useAgentControls()`, from `features/shell` |
+| Keep something half-written | `useDraft(id, start)`, from `src/lib/use-draft.ts` |
 | Link to a screen | `routes`, from `src/lib/routes.ts` |
 
 An open page asks again every few seconds. The times are at the top of `queries.ts`.
@@ -31,7 +33,10 @@ An open page asks again every few seconds. The times are at the top of `queries.
 | Piece | For |
 |---|---|
 | `PagedList` | Any list. Works out how many rows fit, asks the backend for that many, and has pages for the rest. Handles loading, empty and failed |
-| `Row` | One line of a list |
+| `Rows` | The moving rows inside `PagedList`, for a list that is already loaded |
+| `Row` | One line of a list. `current` marks the open one |
+| `Dialog` | A question in front of the page |
+| `DownloadButton` | Saves a file from the backend |
 | `Button`, `ButtonLink`, `OutsideLink`, `IconButton` | Everything pressable. `busy` shows a spinner |
 | `Segmented` | Choosing one of a few views |
 | `Pager` | Previous and next |

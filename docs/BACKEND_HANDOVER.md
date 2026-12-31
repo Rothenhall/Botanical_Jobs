@@ -14,7 +14,7 @@ Six calls were reported as already built, in another project at `src/app/agents/
 
 ### Applying
 1. **Never apply to the same job twice.** Before every submission, check that the job has no submission yet, and lock it while submitting.
-2. **If a submission may have gone through, stop.** No confirmation means an `unconfirmed` decision. Never press Submit again on your own.
+2. **If a submission may have gone through, stop.** No confirmation means an `unconfirmed` decision. Never press Submit again on your own. Only after the person has checked and answered `arrived: false` may you submit it once more.
 3. **Never guess.** If the profile has no answer, or has two that disagree, ask the person.
 4. **The daily limit counts everything sent today**, including jobs added by link and ones the person sent themselves. Only `overLimit: true` goes past it, for that job alone. A day starts at midnight in the person's time zone.
 5. **With `autoSubmit` off**, every application stops at a `review` decision before it is sent.
@@ -23,7 +23,7 @@ Six calls were reported as already built, in another project at `src/app/agents/
 
 ### Status and control
 8. **One stuck application never blocks the agent.** Only something that stops all work does, such as having no default résumé.
-9. **After `stopAgent` answers, nothing may be submitted.** Report `stopped` only when no work is running.
+9. **After `stopAgent` answers, nothing may be submitted.** Report `stopped` only when no work is running. Accept `stopAgent` twice in a row: the page repeats it when a Resume sent earlier may arrive late.
 10. **Resuming continues; it doesn't restart.** A held application goes on from the step it was on.
 11. **An application waiting for the person keeps the stage `applying`.**
 

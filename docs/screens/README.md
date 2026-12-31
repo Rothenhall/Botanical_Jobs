@@ -6,7 +6,7 @@ One page per screen: what it is for, which calls it makes, and every state it ne
 |---|---|---|---|
 | [Top bar and navigation](top-bar.md) | On every page | Shows what the agent is doing, and stops it if needed. | Yes |
 | [Live Activity](live-activity.md) | `/` | The first page: what the agent is doing now, and what needs you. | Yes |
-| [Needs Attention](needs-attention.md) | `/attention` | One decision at a time: the list on the left, the full problem on the right. | Not yet |
+| [Needs Attention](needs-attention.md) | `/attention` | One decision at a time: the list on the left, the full problem on the right. | Yes |
 | [Pipeline](pipeline.md) | `/pipeline` | Every application, by stage. | Not yet |
 | [Application details](application-details.md) | `/pipeline/[id]`, a panel beside the board | Everything about one application, including exactly what was sent. | Not yet |
 | [Results](results.md) | `/pipeline/results` | Shows whether better matches get more replies, and where everything stands. | Not yet |

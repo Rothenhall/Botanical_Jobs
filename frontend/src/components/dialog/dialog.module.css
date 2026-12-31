@@ -1,0 +1,14 @@
+.dialog {
+  width: min(560px, calc(100% - 32px)); max-height: calc(100% - 48px); margin: auto; padding: 0; border: 0; border-radius: var(--radius-frame);
+  background: var(--p1); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 40px 100px #000;
+  opacity: 0; transform: translateY(12px) scale(0.97);
+  transition: opacity var(--t-leave), transform var(--t-leave), overlay var(--t-leave) allow-discrete, display var(--t-leave) allow-discrete;
+}
+.dialog[open] { opacity: 1; transform: none; transition: opacity var(--t-arrive), transform var(--t-arrive), overlay var(--t-arrive) allow-discrete, display var(--t-arrive) allow-discrete; }
+.dialog::backdrop { background: rgb(3 3 4 / 0.72); opacity: 0; transition: opacity var(--t-leave), overlay var(--t-leave) allow-discrete, display var(--t-leave) allow-discrete; }
+.dialog[open]::backdrop { opacity: 1; transition: opacity var(--t-veil); }
+@starting-style { .dialog[open] { opacity: 0; transform: translateY(12px) scale(0.97); } .dialog[open]::backdrop { opacity: 0; } }
+.inside { display: grid; gap: 14px; padding: 14px 24px 24px; }
+.inside > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-right: -10px; }
+.inside h2 { font-size: 21px; overflow-wrap: anywhere; }
+.inside p { color: var(--soft); }

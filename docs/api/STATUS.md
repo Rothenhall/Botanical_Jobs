@@ -2,7 +2,7 @@
 
 > Generated from docs/api/openapi.yaml by `npm run api:generate`. Do not edit.
 
-Contract version **0.1.0**. 57 calls: 57 on sample data, 0 built, 0 live.
+Contract version **0.2.0**. 57 calls: 57 on sample data, 0 built, 0 live.
 
 | Status | Meaning |
 |---|---|

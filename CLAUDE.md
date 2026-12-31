@@ -1,6 +1,6 @@
 # Working in this repository
 
-Read this first, then the document for your task. [docs/README.md](docs/README.md) says which one that is.
+Read this first, then [docs/PROGRESS.md](docs/PROGRESS.md) for what is built and what comes next, then the document for your task. [docs/README.md](docs/README.md) says which one that is.
 
 ## The one rule
 

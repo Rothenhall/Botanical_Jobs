@@ -164,9 +164,10 @@ export const handlers: Handlers = {
     });
   },
   clearManualStep: async ({ params, body }) => {
-    const d = open(params.id, "manual"), { code } = await body();
+    const d = open(params.id, "manual"), { code, arrived } = await body();
     if (d.step === "email_code" && !code?.trim()) throw wrong("Enter the code from the email.", { code: "Enter the code." });
-    return settle(d.id, "Resumed", (ids) => { if (d.step === "unconfirmed") ids.forEach((id) => submit(find(id)!, "agent")); });
+    if (d.step === "unconfirmed" && typeof arrived !== "boolean") throw wrong("Say whether the application arrived.", { arrived: "Say whether it arrived." });
+    return settle(d.id, "Resumed", (ids) => { if (d.step === "unconfirmed") ids.forEach((id) => { const a = find(id)!; if (arrived) submit(a, "agent"); else a.approved = true; }); });
   },
   approveSubmission: async ({ params, body }) => {
     const d = open(params.id, "review"), { alwaysSend } = await body(), approve = (ids: string[]) => ids.forEach((id) => { find(id)!.approved = true; });

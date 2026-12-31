@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Botanical Jobs API
-  version: 0.1.0
+  version: 0.2.0
   description: |
     The one description of every call between the Botanical Jobs frontend and its backend.
     Screens, sample data and the backend all follow this file. Change this file first, always.
@@ -497,7 +497,7 @@ paths:
       summary: Say a manual step is done
       description: |
         For a CAPTCHA, sign-in, email code or failed upload: the agent continues from where it stopped.
-        For `unconfirmed`: the person checked and the application did arrive, so it is recorded as submitted.
+        For `unconfirmed`: the person checked. If it arrived, it is recorded as submitted. If it did not, the agent submits it once more after `undo.until`.
       x-status: mock
       x-screens: [attention]
       requestBody:
@@ -506,9 +506,10 @@ paths:
           application/json:
             schema:
               type: object
-              required: [code]
+              required: [code, arrived]
               properties:
                 code: { type: [string, 'null'], description: 'The code from the email. Needed for `email_code`, otherwise `null`.' }
+                arrived: { type: [boolean, 'null'], description: 'Whether the employer has the application. Needed for `unconfirmed`, otherwise `null`.' }
       responses: *decisionResponses
   /attention/{id}/approve:
     parameters: [{ $ref: '#/components/parameters/DecisionId' }]

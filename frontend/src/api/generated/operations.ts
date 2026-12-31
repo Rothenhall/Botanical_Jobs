@@ -1,7 +1,7 @@
 // Generated from docs/api/openapi.yaml by `npm run api:generate`. Do not edit.
 
 export const apiBase = "/api/jobs";
-export const contractVersion = "0.1.0";
+export const contractVersion = "0.2.0";
 
 type Operation = { method: "get" | "post" | "put" | "patch" | "delete"; path: string; success: number; status: "mock" | "built" | "live" };
 
