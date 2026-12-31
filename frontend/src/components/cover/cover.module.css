@@ -1,3 +1,10 @@
 .cover { width: 44px; height: 44px; flex: none; border-radius: var(--radius-inner); object-fit: cover; background: var(--p2); }
 .stack { position: relative; display: block; width: 44px; height: 44px; flex: none; }
+.stack .cover { transition: transform var(--t-list); }
 .stack .cover + .cover { position: absolute; right: -5px; bottom: -5px; width: 60%; height: 60%; border-radius: 9px; box-shadow: 0 0 0 3px var(--p1); }
+
+/* Two covers spread apart when pointed at */
+@media (hover: hover) {
+  :is(a, header):hover > .stack .cover + .cover { transform: translate(5px, 4px) rotate(7deg); }
+  :is(a, header):hover > .stack:has(.cover + .cover) .cover:first-child { transform: translate(-2px, -2px) rotate(-5deg); }
+}

@@ -1,0 +1,4 @@
+.hint { position: absolute; top: 11px; right: 17px; left: 17px; height: 1.55em; overflow: hidden; color: var(--soft); pointer-events: none; }
+.hint i { position: absolute; inset: 0; overflow: hidden; font-style: normal; text-overflow: ellipsis; white-space: nowrap; }
+.gone { opacity: 0; }
+textarea:not(:placeholder-shown) ~ .hint { display: none; }

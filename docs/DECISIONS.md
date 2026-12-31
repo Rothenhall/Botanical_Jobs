@@ -24,6 +24,14 @@ What was chosen and why, newest last. To change one, add a new entry that says w
 | 18 | The person can say an unclear submission did not arrive | Before, that job was stuck. Only the person can allow a second try, so rule 11 still holds |
 | 19 | Half-written answers are kept in the browser tab, not the backend | They survive moving away and a reload, and need no extra call |
 | 20 | Stop is sent again when an earlier command is still on its way | A slow Resume could arrive after Stop and switch the agent back on |
+| 21 | Two chart colours differ from the mock-up | The mock-up's grey and green look the same to some people who are colour-blind. The new ones were checked together |
+| 22 | An application's details are drawn by the Pipeline's layout, not by their own page | The board keeps its place behind them, and the cover can fly from the card to the panel and back |
+| 23 | Everything a chat answer can hold is described in the contract, part by part | Plain text can't carry the tables, bars and cards of the approved design, and parts stay easier to check than formatted text |
+| 24 | The chat only suggests an answer to an open question. It never sends one | What goes on a form is the person's word. Rule 16 in the handover says the same |
+| 25 | Setup ends with the first three jobs that fit, each of which can be turned down | It is in the approved design, and nothing is sent before the person has seen what the agent would pick |
+| 26 | Setup suggests pay, places and notice periods by time zone | The mock-up is written for India only. A guess is only a suggestion, so a wrong one costs nothing |
+| 27 | The welcome page shows kinds of work where the mock-up shows company names | Naming employers there would sound as if they had agreed to it |
+| 28 | When the page changes, a picture of the old one fades out over the new one | The approved design turns pages this way, and Next.js removes the old page at once |
 
 ## Open questions
 

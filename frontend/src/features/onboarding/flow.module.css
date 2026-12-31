@@ -1,0 +1,73 @@
+.flow { --R: var(--radius-frame); display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 10px; height: 100%; padding: 10px; }
+.stage { min-width: 0; min-height: 0; }
+
+/* The agent's side */
+.aside { display: flex; flex-direction: column; min-width: 0; padding: 28px 26px 24px; }
+.says { margin: auto 0; padding: 24px 0; font-size: clamp(24px, 2.1vw, 31px); line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
+.progress { display: grid; gap: 2px; padding: 0; list-style: none; }
+.progress :is(button, div) { display: grid; grid-template-columns: 26px auto 1fr; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--soft); text-align: start; }
+.progress button { cursor: pointer; }
+.progress i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--p2); font-size: 13px; font-style: normal; transition: background-color var(--t-arrive), color var(--t-arrive); }
+.progress i svg { width: 15px; height: 15px; stroke-width: 2.4; }
+.progress b { font-weight: 400; }
+.progress :is(.past, .now) b { color: var(--ink); }
+.past i { background: #fff; color: var(--dark); }
+.now i { box-shadow: 0 0 0 2px #fff; color: #fff; }
+.progress span { overflow: hidden; font-size: 14px; text-align: end; text-overflow: ellipsis; white-space: nowrap; }
+.progress button:hover b { text-decoration: underline; text-underline-offset: 4px; }
+
+/* One step */
+.step { display: flex; flex-direction: column; height: 100%; min-height: 0; border-radius: var(--R); background: var(--p1); outline: 0; }
+.step h1 { margin-top: auto; padding: 38px 44px 26px; font-size: clamp(30px, 3vw, 44px); line-height: 1.15; letter-spacing: -0.03em; }
+.body { flex: 0 1 auto; display: flex; flex-direction: column; gap: 24px; min-height: 0; padding: 4px 44px 12px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--p3) transparent; }
+.step > footer { display: flex; align-items: center; gap: 8px; margin-top: auto; padding: 18px 24px 24px; }
+.step > footer p { flex: 1; padding-inline: 10px; color: var(--wrong); font-size: 14px; line-height: 1.35; }
+.next { min-width: 140px; }
+.wait { display: grid; gap: 24px; padding-top: 40px; }
+
+/* The step that is a whole screen of formats */
+.wide h1 { margin-top: 0; padding: 28px 28px 14px; font-size: clamp(28px, 2.6vw, 38px); }
+.wide .body { --picker-ground: var(--p1); flex: 1; padding: 0 14px 0 28px; overflow: hidden; }
+.wide > footer { padding: 14px 24px 20px; }
+
+@media (min-width: 1000px) and (max-height: 780px) { .wide h1 { padding-block: 16px 10px; font-size: 28px; } .wide > footer { padding-block: 10px 14px; } }
+@media (max-width: 1180px) { .roomy { grid-template-columns: 260px minmax(0, 1fr); } .roomy .aside { padding-inline: 18px 12px; } }
+@media (max-height: 780px) { .step h1 { padding-block: 20px 14px; } .body { gap: 16px; } }
+@media (min-width: 700px) and (max-height: 700px) { .step h1 { padding-block: 14px 10px; font-size: 28px; } .body { gap: 12px; padding-bottom: 6px; } .step > footer { padding-block: 8px 12px; } }
+
+/* Narrow: the agent on top, its steps as six short bars */
+@media (max-width: 1000px) {
+  .flow, .roomy { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .aside, .roomy .aside { gap: 12px; padding: 14px 18px 6px; }
+  .says { margin: 0; padding: 0; font-size: 20px; }
+  .progress { grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .progress :is(button, div) { position: relative; display: block; min-height: 0; height: 5px; border-radius: 3px; background: var(--p3); transition: background-color var(--t-arrive); }
+  .progress button::after { content: ""; position: absolute; inset: -14px 0; }
+  .progress :is(button, div) > * { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .progress .past button { background: #fff; }
+  .progress .now div { background: var(--soft); }
+  .step h1 { padding: 26px 28px 16px; }
+  .body { padding-inline: 28px; }
+}
+@media (max-width: 699px) {
+  .flow, .roomy { padding: 6px; }
+  .aside, .roomy .aside { padding: 14px 14px 4px; }
+  .brand { display: none; }
+  .says { font-size: 18px; }
+  .step h1 { padding: 20px 18px 12px; font-size: 28px; }
+  .body { justify-content: safe center; gap: 18px; padding: 4px 18px 10px; }
+  .step > footer { flex-wrap: wrap; padding: 12px; }
+  .step > footer p:empty { display: none; }
+  .step > footer p { flex: 1 1 100%; order: -1; }
+  .next { flex: 1; min-width: 0; }
+  .wide h1 { padding: 14px 16px 10px; font-size: 25px; }
+  .wide .body { display: block; padding: 0 12px; }
+  .wide > footer { padding: 10px 12px 12px; }
+}
+@media (max-width: 699px) and (max-height: 780px) {
+  /* The title is still there for screen readers. The agent has just said the same thing. */
+  .step h1 { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .body { gap: 12px; margin-top: auto; padding-top: 14px; }
+  .wide .body { padding-top: 6px; margin-top: 0; }
+  .step > footer button { padding-inline: 14px; }
+}

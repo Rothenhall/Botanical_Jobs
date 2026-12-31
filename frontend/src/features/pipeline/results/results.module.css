@@ -1,0 +1,97 @@
+.results { flex: 1; min-height: 0; display: grid; grid: minmax(0, 1fr) / minmax(0, 1fr) minmax(290px, 0.42fr); gap: var(--gap); }
+.chart, .where, .only { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border-radius: var(--radius-frame); background: var(--p1); }
+.only { flex: 1; padding-top: 12px; }
+
+/* One colour for one meaning, wherever it shows. Checked for people who see colours differently: see docs/DECISIONS.md. */
+.results [data-kind="sent"], .results [data-series="sent"] { --mark: var(--chart-sent); }
+.results [data-kind="replied"], .results [data-series="replied"], .results [data-kind="offer"] { --mark: var(--chart-replied); }
+.results [data-kind="limit"] { --mark: var(--chart-limit); }
+.results [data-kind="reply"] { --mark: var(--chart-reply); }
+.results [data-kind="interview"] { --mark: var(--chart-interview); }
+.results [data-kind="applied"] { --mark: var(--chart-waiting); }
+.results [data-kind="rejected"] { --mark: var(--chart-rejected); }
+
+.chart > header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; padding: 14px 12px 6px 20px; }
+.chart h2 { font-size: 21px; text-wrap: balance; }
+.chart header p { color: var(--soft); }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px 4px 10px; }
+.legend > button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 11px; border: 0; border-radius: 12px; background: none; font-size: 14px; cursor: pointer; transition: opacity var(--t-hoverOut), scale var(--t-press); }
+.legend > button:active { scale: 0.98; }
+.legend > button i { width: 11px; height: 11px; border-radius: 4px; background: var(--mark); transition: scale var(--t-pill); }
+.legend > button[data-off] { color: var(--soft); text-decoration: line-through; }
+.legend > button[data-off] i { scale: 0.5; }
+.legend:has(> button:hover) > button:not(:hover) { opacity: 0.55; }
+.range { margin-left: auto; }
+
+.plotBox { flex: 1; min-height: 0; display: grid; }
+.plot { position: relative; min-width: 0; min-height: 0; margin: 0 12px 12px; border-radius: 12px; overflow: hidden; cursor: crosshair; touch-action: pan-y; }
+.plot:focus-visible { outline-offset: -2px; }
+.plot svg { position: absolute; inset: 0; display: block; overflow: visible; }
+.plot text { fill: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+.tick { animation: show var(--t-content); }
+.tick line { stroke: rgb(255 255 255 / 0.08); }
+.tick line[data-base] { stroke: rgb(255 255 255 / 0.22); }
+.axis { animation: show var(--t-content) backwards 0.2s; }
+.guide { stroke: rgb(255 255 255 / 0.4); transition: translate var(--t-band); animation: show var(--t-hoverIn); }
+.series { fill: var(--mark); transition: opacity var(--t-hoverOut); }
+.series rect { transition: opacity var(--t-hoverOut); }
+.series path { fill: none; stroke: var(--mark); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.series circle { stroke: var(--p1); stroke-width: 2; transition: r var(--t-pill); }
+.limit path { fill: none; stroke: var(--chart-limit); stroke-width: 1.5; }
+.card { position: absolute; top: 0; left: 0; padding: 9px 14px; border-radius: 12px; background: var(--field); box-shadow: 0 14px 34px rgb(0 0 0 / 0.5); font-size: 14px; line-height: 1.4; pointer-events: none; transition: transform var(--t-follow); }
+.card p { display: flex; align-items: center; gap: 8px; color: var(--quiet); }
+.card b { display: block; font-size: 15px; font-weight: 500; }
+.card i { width: 9px; height: 9px; border-radius: 3px; background: var(--chart-replied); }
+@keyframes show { from { opacity: 0; } }
+
+.table { flex: 1; min-height: 0; margin: 0 12px 12px; overflow-y: auto; border-radius: 12px; scrollbar-width: thin; scrollbar-color: var(--p3) transparent; animation: show var(--t-arrive); }
+.table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.table :is(th, td) { height: 44px; padding: 0 12px; border-bottom: 1px solid var(--line); font-weight: 400; text-align: end; white-space: nowrap; }
+.table th:first-child { text-align: start; font-weight: 500; }
+.table thead th { position: sticky; top: 0; z-index: 1; height: 36px; background: var(--p1); color: var(--soft); font-size: 14px; }
+.table td:last-child { color: var(--soft); }
+
+.where > h2 { padding: 16px 20px 8px; }
+.standing { flex: 1; min-height: 0; display: grid; grid: auto auto / minmax(0, 1fr); align-content: center; gap: 22px; padding: 0 18px 18px; }
+.ring { position: relative; display: grid; place-items: center; justify-self: center; width: min(100%, 220px); aspect-ratio: 1; }
+.ring svg { width: 100%; overflow: visible; }
+.ring circle { fill: none; stroke: var(--mark); stroke-width: 13; transform: rotate(-90deg); transform-origin: 50% 50%; transition: opacity var(--t-hoverOut), stroke-width var(--t-pill); }
+.ring circle[data-on] { stroke-width: 16; }
+.ring p { position: absolute; display: grid; place-items: center; line-height: 1.15; pointer-events: none; }
+.ring p b { font-size: 30px; font-weight: 500; letter-spacing: -0.03em; }
+.ring p span { color: var(--soft); font-size: 13px; }
+.standing ul { padding: 0; list-style: none; }
+.standing li { display: flex; align-items: center; gap: 9px; min-height: 32px; transition: opacity var(--t-hoverOut); }
+.standing li i { width: 11px; height: 11px; border-radius: 4px; background: var(--mark); }
+.standing li b { margin-left: auto; font-weight: 500; }
+.standing [data-off] { opacity: 0.45; }
+.names { display: grid; gap: 14px; width: 100%; }
+.standing > span { justify-self: center; }
+.bones { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: space-around; padding: 20px 30px 38px 46px; }
+
+@container screen (max-width: 860px) {
+  .results { grid: minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .standing { grid: auto / 120px minmax(0, 1fr); align-items: center; gap: 24px; padding-bottom: 14px; }
+  .where > h2 { padding-block: 12px 4px; }
+  .ring p b { font-size: 24px; }
+  .standing ul { columns: 2; column-gap: 28px; }
+  .standing li { min-height: 28px; break-inside: avoid; }
+}
+@container screen (max-width: 560px) {
+  .chart > header { gap: 8px; padding: 12px 8px 4px 14px; }
+  .chart h2 { font-size: 17px; }
+  .choices { flex-wrap: nowrap; width: 100%; justify-content: space-between; }
+  .choices button { min-height: 34px; padding-inline: 9px; font-size: 14px; }
+  .legend { min-height: 34px; }
+  .range button { min-height: 32px; padding-inline: 10px; font-size: 14px; }
+  .plot { margin: 0 6px 8px; }
+  .where > h2 { display: none; }
+  .standing { grid-template-columns: 84px minmax(0, 1fr); gap: 16px; padding: 12px 14px; }
+  .standing ul { column-gap: 16px; }
+  .standing li { min-height: 26px; font-size: 14px; gap: 7px; }
+  .table :is(th, td) { padding: 0 8px; }
+  .ring p span { display: none; }
+}
+@container screen (max-height: 640px) { .standing { gap: 12px; } .ring { width: min(100%, 150px); } .standing li { min-height: 27px; } }
+@container screen (max-width: 560px) and (max-height: 600px) { .chart header p { display: none; } .standing { grid-template-columns: 68px minmax(0, 1fr); padding-block: 8px; } .standing li { min-height: 24px; } }

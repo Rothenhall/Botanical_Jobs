@@ -5,6 +5,7 @@ import { formats } from "./data/formats";
 import { YOU } from "./data/profile";
 import { bytes, formatPicture, pdf } from "./files";
 import * as store from "./state";
+import { LINK, message, reply } from "./reply";
 import { decision, detail, find, iso, newId, snapshot, state, summary } from "./state";
 import type { Handlers, Schemas } from "./types";
 
@@ -46,26 +47,15 @@ function read(source: Schemas["Source"]) {
     const m = line.match(/^([^:]{2,40}):\s*(\S.{0,199})$/);
     if (!m) { prose.push(line); continue; }
     const old = store.fact(m[1]);
-    if (!old) { state.facts.push({ id: newId("fact"), label: m[1], value: m[2], source: from, conflict: null }); source.addedFacts++; answerWaiting(m[1]); }
+    if (!old) { state.facts.push({ id: newId("fact"), label: m[1], value: m[2], source: from, unsure: !source.text && /location|education/i.test(m[1]), conflict: null }); source.addedFacts++; answerWaiting(m[1]); }
     else if (old.value.toLowerCase() !== m[2].toLowerCase()) { old.conflict = { value: m[2], source: from }; source.conflicts++; }
   }
   for (const text of prose.filter((p) => p.length > 24)) { state.answers.unshift({ id: newId("answer"), title: text.split(/\s+/).slice(0, 6).join(" "), text, source: from }); source.addedAnswers++; }
+  if (source.kind === "file") state.profile.name ||= "Asha Menon";
   source.status = "ready";
 }
 const READING_MS = 1500;
 const settleSources = () => { for (const s of state.sources) if (s.status === "processing" && Date.now() - Date.parse(s.addedAt) > READING_MS) read(s); };
-
-function reply(text: string): Pick<Schemas["ChatMessage"], "text" | "applications" | "suggestedAnswer"> {
-  const has = (...words: string[]) => words.some((w) => text.toLowerCase().includes(w)), none = { applications: [], suggestedAnswer: null };
-  const sent = state.applications.filter((a) => a.submittedAt).sort((a, b) => b.submittedAt!.localeCompare(a.submittedAt!));
-  if (has("know about me", "my profile")) return { ...none, text: state.facts.length ? `Here is what I use on forms:\n\n${state.facts.map((f) => `${f.label}: ${f.value}`).join("\n")}` : "Nothing yet. Add a résumé and I’ll read it." };
-  if (has("missing", "improve", "lacking")) { const gaps = store.profile().missingFacts; return { ...none, text: gaps.length ? `Employers often ask for these, and I don’t have them yet: ${gaps.join(", ")}.` : "Your profile covers the usual questions." }; }
-  if (has("reject")) { const n = sent.filter((a) => a.outcome === "rejected"); return { text: `${n.length} of ${sent.length} were rejected. Employers rarely say why, but these had lower match scores than the ones that replied.`, applications: n.map(summary), suggestedAnswer: null }; }
-  if (has("last", "latest", "sent")) return { text: sent.length ? "This was the last one I sent." : "Nothing has been sent yet.", applications: sent.slice(0, 1).map(summary), suggestedAnswer: null };
-  const question = state.decisions.find((d) => d.kind === "question" && d.draft);
-  if (has("answer", "put here", "write") && question?.kind === "question") return { text: "I’d write this. Change anything that isn’t right.", applications: [], suggestedAnswer: { decisionId: question.id, text: question.draft! } };
-  return { ...none, text: "I can’t answer that yet. Ask what I sent, what I know about you, or what I’d write on a form." };
-}
 
 export const handlers: Handlers = {
   /* Agent */
@@ -94,9 +84,9 @@ export const handlers: Handlers = {
 
   /* Applications */
   listApplications: ({ query }) => {
-    const on = (key: string) => query.get(key) === "true", q = query.get("q")?.toLowerCase() ?? "", stage = query.get("stage"), sort = query.get("sort") ?? "updated";
+    const on = (key: string) => query.get(key) === "true", q = query.get("q")?.toLowerCase() ?? "", stages = query.getAll("stage"), sort = query.get("sort") ?? "updated";
     let all = (sort === "next" ? store.queue() : state.applications).map(summary)
-      .filter((a) => (!stage || a.stage === stage) && (!q || `${a.company} ${a.role}`.toLowerCase().includes(q)) && (!on("needsAttention") || a.decisionId) && (!on("checkIn") || a.checkIn) && (!on("due") || (a.dueAt && Date.parse(a.dueAt) > Date.now())) && (query.get("submitted") !== "today" || store.isToday(a.submittedAt)));
+      .filter((a) => (!stages.length || stages.includes(a.stage)) && (!q || `${a.company} ${a.role}`.toLowerCase().includes(q)) && (!on("needsAttention") || a.decisionId) && (!on("checkIn") || a.checkIn) && (!on("due") || (a.dueAt && Date.parse(a.dueAt) > Date.now())) && (query.get("submitted") !== "today" || store.isToday(a.submittedAt)));
     const high = (x: string | number | null) => x ?? "";
     if (sort === "company") all = all.sort((a, b) => a.company.localeCompare(b.company));
     else if (sort === "match") all = all.sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
@@ -132,7 +122,7 @@ export const handlers: Handlers = {
   getFollowUpDraft: ({ params }) => { const a = application(params.id); return { text: `Hi,\n\nI applied for the ${a.role} role at ${a.company} recently and wanted to check whether you need anything else from me. I’m still very interested.\n\nThank you,\n${state.profile.name}` }; },
   getPreparation: ({ params }) => {
     const a = application(params.id);
-    return { questions: [[`Why ${a.company}?`, /small teams/i], ["Tell me about a hard bug you fixed.", /bug/i], ["Describe a large change you led.", /migration/i], ["How do you handle disagreement?", /disagree/i]].map(([question, match]) => { const saved = state.answers.find((x) => (match as RegExp).test(x.title)); return { question: question as string, answerId: saved?.id ?? null, answerText: saved?.text ?? null }; }) };
+    return { questions: [[`Why ${a.company}?`, /small teams/i], ["Tell me about a hard bug you fixed.", /bug/i], ["Describe a large change you led.", /migration/i], ["How do you handle disagreement?", /disagree/i]].map(([question, match]) => { const saved = state.answers.find((x) => x.title === question) ?? state.answers.find((x) => (match as RegExp).test(x.title)); return { question: question as string, answerId: saved?.id ?? null, answerText: saved?.text ?? null }; }) };
   },
   getApplicationResume: ({ params }) => { const a = application(params.id); if (!a.resume) throw new Problem(404, "not_found", "The résumé hasn’t been written yet."); return bytes(pdf(`${state.profile.name}: ${a.role}, ${a.company}`), "application/pdf"); },
   getResults: ({ query }) => {
@@ -158,8 +148,8 @@ export const handlers: Handlers = {
       useAnswer(ids, d.title, answer, YOU);
       if (!saveForReuse) return;
       const old = d.factLabel && store.fact(d.factLabel);
-      if (old) Object.assign(old, { value: answer, source: YOU, conflict: null });
-      else if (d.factLabel) state.facts.push({ id: newId("fact"), label: d.factLabel, value: answer, source: YOU, conflict: null });
+      if (old) Object.assign(old, { value: answer, source: YOU, unsure: false, conflict: null });
+      else if (d.factLabel) state.facts.push({ id: newId("fact"), label: d.factLabel, value: answer, source: YOU, unsure: false, conflict: null });
       else state.answers.unshift({ id: newId("answer"), title: d.title, text: answer, source: YOU });
     });
   },
@@ -187,18 +177,23 @@ export const handlers: Handlers = {
     Object.assign(state, { profile: b.profile, autoSubmit: b.autoSubmit, picks: chosen });
     return store.profile();
   },
-  completeOnboarding: () => { if (!state.onboardedAt) { state.onboardedAt = iso(); setStatus("running"); run(); } return store.profile(); },
+  completeOnboarding: async ({ request }) => {
+    const { skip: unwanted = [] } = await request.json().catch(() => ({})) as { skip?: string[] };
+    if (!state.onboardedAt) { skip(unwanted.filter((id) => find(id)?.stage === "queued"), { reason: null, neverApplyToCompany: false }); state.onboardedAt = iso(); setStatus("running"); log("found", `Found 18 roles and lined up ${store.queue().length}`); }
+    return store.profile();
+  },
+  findFirstMatches: () => { if (!state.onboardedAt) store.firstMatches(); return { items: store.queue().sort((a, b) => (b.score ?? 0) - (a.score ?? 0)).slice(0, 3).map(summary) }; },
   listFacts: () => ({ items: state.facts }),
   addFact: async ({ body }) => {
     const { label, value } = await body();
     if (store.fact(label)) throw new Problem(409, "duplicate_label", `You already have “${label}”. Change that one instead.`);
-    const f: Schemas["Fact"] = { id: newId("fact"), label, value, source: YOU, conflict: null };
+    const f: Schemas["Fact"] = { id: newId("fact"), label, value, source: YOU, unsure: false, conflict: null };
     state.facts.push(f); answerWaiting(label); return f;
   },
   updateFact: async ({ params, body }) => {
     const f = must(state.facts.find((x) => x.id === params.id), "fact"), b = await body();
     if (b.label) f.label = b.label;
-    if (b.value) { f.source = f.conflict?.value === b.value ? f.conflict.source : b.value === f.value ? f.source : YOU; f.value = b.value; f.conflict = null; answerWaiting(f.label); }
+    if (b.value) { f.source = f.conflict?.value === b.value ? f.conflict.source : b.value === f.value ? f.source : YOU; f.value = b.value; f.unsure = false; f.conflict = null; answerWaiting(f.label); }
     return f;
   },
   deleteFact: ({ params }) => remove(state.facts, params.id),
@@ -253,9 +248,9 @@ export const handlers: Handlers = {
   /* Chat */
   listMessages: () => ({ items: state.chat.slice(-100) }),
   sendMessage: async ({ body }) => {
-    const { text } = await body();
-    const question: Schemas["ChatMessage"] = { id: newId("message"), from: "you", text, applications: [], suggestedAnswer: null, at: iso() };
-    const answer: Schemas["ChatMessage"] = { id: newId("message"), from: "agent", at: iso(), ...reply(text) };
+    const { text, context } = await body(), question = message("you", text.trim());
+    const ask = { body: async () => ({ url: text.match(LINK)?.[0] ?? "" }) } as Parameters<Handlers["addApplication"]>[0];
+    const answer = await reply(text, context, { add: async () => (await handlers.addApplication(ask)) as Schemas["Application"], pause: () => { setStatus("paused"); log("you", "You paused the agent"); }, resume: () => { handlers.resumeAgent({} as Parameters<Handlers["resumeAgent"]>[0]); } });
     state.chat.push(question, answer); return { question, reply: answer };
   },
   clearMessages: () => { const undoable = snapshot(); state.chat = []; return { undo: undoable() }; },

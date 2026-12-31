@@ -8,16 +8,16 @@ import { queries } from "@/api/queries";
 import { Button } from "@/components/button/button";
 import { RollingNumber } from "@/components/number/number";
 import { Bone } from "@/components/skeleton/skeleton";
+import { statusName } from "@/lib/agent-status";
 import { classes } from "@/lib/classes";
 import { clock, dayInSentence } from "@/lib/format";
 import { routes } from "@/lib/routes";
 import { stepOf } from "@/lib/steps";
+import { useCrossfade } from "@/lib/use-crossfade";
 import styles from "./top-bar.module.css";
 import { useAgentControls } from "./use-agent-controls";
 
 type Agent = Schemas["Agent"];
-
-const statusName: Record<Agent["status"], string> = { running: "Running", paused: "Paused", sleeping: "Sleeping", blocked: "Blocked", stopping: "Stopping…", stopped: "Stopped" };
 
 /** What the agent is doing, in one line */
 function doing({ status, task, nextRunAt, blockedReason, today }: Agent, applyingNow: number): ReactNode {
@@ -50,15 +50,15 @@ export function TopBar() {
     </header>
   ) : <LoadingBar />;
 
-  const { status, today } = now, held = status === "paused" || status === "stopped";
+  const { status, today } = now, words = doing(now, overview.data?.applyingNow ?? 0), held = status === "paused" || status === "stopped";
   const stale = agent.isError ? `Can’t reach the agent. This is from ${clock(new Date(agent.dataUpdatedAt).toISOString())}.` : null;
 
   return (
     <header className={styles.bar}>
       <div className={styles.status}>
-        <p className={classes(styles.state, styles[status])}><i />{statusName[status]}</p>
+        <State status={status} />
         <div className={styles.say}>
-          <p className={styles.doing}>{doing(now, overview.data?.applyingNow ?? 0)}</p>
+          <Doing running={status === "running"} words={typeof words === "string" ? words : status}>{words}</Doing>
           <p className={classes(styles.result, (stale || result?.failed) && styles.failed)} role="status">{stale ?? result?.text}</p>
         </div>
       </div>
@@ -72,6 +72,14 @@ export function TopBar() {
       </div>
     </header>
   );
+}
+
+// Their words change often, so each fades into the next
+function State({ status }: { status: Agent["status"] }) {
+  return <p ref={useCrossfade<HTMLParagraphElement>(status)} className={classes(styles.state, styles[status])}><i />{statusName[status]}</p>;
+}
+function Doing({ words, running, children }: { words: string; running: boolean; children: ReactNode }) {
+  return <p ref={useCrossfade<HTMLParagraphElement>(words)} className={styles.doing}><span data-sheen={running || undefined}>{children}</span></p>;
 }
 
 /** How many went out today, out of the most allowed. One mark for each, until there are too many to see. */

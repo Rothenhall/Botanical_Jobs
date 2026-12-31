@@ -11,7 +11,7 @@ export const YOU: Schemas["SourceRef"] = { kind: "you", sourceId: null, name: "E
 export const commonFacts = ["Notice period", "Expected salary", "Current salary", "Relocation", "Work authorisation", "On-call", "Office attendance", "Reason for leaving"];
 
 export function sampleProfile(ago: (days: number) => string) {
-  const fact = (id: string, label: string, value: string, source: Schemas["SourceRef"], conflict: Schemas["Fact"]["conflict"] = null): Schemas["Fact"] => ({ id, label, value, source, conflict });
+  const fact = (id: string, label: string, value: string, source: Schemas["SourceRef"], conflict: Schemas["Fact"]["conflict"] = null): Schemas["Fact"] => ({ id, label, value, source, unsure: false, conflict });
   return {
     profile: {
       name: "Asha Menon",
@@ -37,7 +37,7 @@ export function sampleProfile(ago: (days: number) => string) {
       fact("fact-salary", "Expected salary", "₹45 lakh a year", NOTES),
       fact("fact-stack", "Main stack", "TypeScript, React, Python, Postgres", RESUME),
       fact("fact-location", "Location", "Pune, India", RESUME),
-      fact("fact-education", "Education", "B.Tech, Computer Science", RESUME),
+      { ...fact("fact-education", "Education", "B.Tech, Computer Science", RESUME), unsure: true },
       fact("fact-languages", "Languages", "English, Hindi, Malayalam", NOTES),
       fact("fact-hours", "Working hours", "IST, flexible until 9 PM", YOU),
     ],

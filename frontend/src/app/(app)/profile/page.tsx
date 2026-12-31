@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { NotBuiltYet } from "@/features/shell/not-built-yet";
+import { Suspense } from "react";
+import { Profile } from "@/features/profile/profile";
 
 export const metadata: Metadata = { title: "Profile & Sources" };
-export default function Page() { return <NotBuiltYet name="Profile & Sources" />; }
+export default function Page() { return <Suspense><Profile /></Suspense>; }

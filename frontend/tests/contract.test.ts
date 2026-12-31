@@ -73,6 +73,8 @@ const tests: Record<OperationId, () => Promise<unknown>> = {
   },
   listApplications: async () => {
     for (const stage of ["queued", "applying", "applied", "reply", "interview", "finished"]) for (const a of (await call("listApplications", { query: `stage=${stage}&pageSize=100` })).items) expect(a.stage).toBe(stage);
+    const several = (await call("listApplications", { query: "stage=reply&stage=interview&pageSize=100" })).items.map((a: { stage: string }) => a.stage);
+    expect(new Set(several)).toEqual(new Set(["reply", "interview"]));
     for (const sort of ["updated", "submitted", "match", "company", "due", "next"]) await call("listApplications", { query: `sort=${sort}` });
     for (const filter of ["needsAttention=true", "due=true", "checkIn=true", "submitted=today", "q=engineer"]) await application(filter);
   },
@@ -147,6 +149,7 @@ const tests: Record<OperationId, () => Promise<unknown>> = {
   },
   completeOnboarding: async () => { const a = await call("completeOnboarding"); expect(a.onboardedAt).toBeTruthy(); expect((await call("completeOnboarding")).onboardedAt).toBe(a.onboardedAt); },
   listFacts: () => call("listFacts"),
+  findFirstMatches: async () => { const { items } = await call("findFirstMatches"); expect(items.length).toBeLessThanOrEqual(3); for (const a of items) expect(a.stage).toBe("queued"); },
   addFact: async () => { const label = `Test ${Date.now()}`, f = await call("addFact", { json: { label, value: "Yes" } }); await call("addFact", { json: { label, value: "No" }, expect: 409 }); await call("deleteFact", { params: { id: f.id } }); },
   updateFact: () => entry("addFact", "updateFact", "deleteFact", "listFacts", { label: `Test ${Date.now()}`, value: "Yes" }, { value: "No" }),
   deleteFact: () => call("deleteFact", missing),

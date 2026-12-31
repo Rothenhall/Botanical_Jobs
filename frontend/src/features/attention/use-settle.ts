@@ -2,12 +2,12 @@
 
 import { answer, api, type Schemas } from "@/api/client";
 import { useChange } from "@/api/use-change";
+import type { SkipReason } from "@/components/skip-dialog/skip-dialog";
 import { names } from "@/lib/format";
 import { dropDraft, keepDraft } from "@/lib/use-draft";
 import type { Decision } from "./decisions";
 import type { Inbox } from "./use-inbox";
 
-export type SkipReason = "wrong_role" | "pay_too_low" | "posting_closed" | null;
 type Action =
   | { action: "answer"; text: string; save: boolean }
   | { action: "clear"; code?: string; arrived?: boolean }

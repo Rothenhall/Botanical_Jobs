@@ -3,7 +3,7 @@
 Choose the layouts the agent may write in, and add an optional photo.
 
 **Address:** `/profile/formats`, and step 5 of onboarding  
-**Built:** not yet
+**Built:** yes, in `src/features/profile/formats` and `src/components/formats`
 
 ## What it shows
 
@@ -31,6 +31,9 @@ Choose the layouts the agent may write in, and add an optional photo.
 - Picks not saved
 
 ## Rules
+
+- Nothing can be ticked until the saved picks have loaded. An early tick would replace them all.
+- Ticks save by themselves, a moment after the last one, and also when the person leaves at once.
 
 - At least one stays ticked. New accounts start with Classic and Engineering one-page.
 - Filters: pages, columns, photo.

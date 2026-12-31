@@ -50,13 +50,16 @@ export const fileUrl = {
   applicationResume: (id: string) => `${apiBase}/applications/${encodeURIComponent(id)}/resume`,
 };
 
+/** Reads a file from the backend, to show it on the page. */
+export const openFile = (address: string): Promise<Blob> => answer((async () => {
+  await Promise.all(ready);
+  const response = await fetch(address);
+  return response.ok ? { data: await response.blob(), response } : { error: await response.json().catch(() => undefined), response };
+})());
+
 /** Saves a file from the backend to the person's computer. */
 export async function download(address: string, name: string) {
-  const file = await answer((async () => {
-    await Promise.all(ready);
-    const response = await fetch(address);
-    return response.ok ? { data: await response.blob(), response } : { error: await response.json().catch(() => undefined), response };
-  })());
+  const file = await openFile(address);
   const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(file), download: name });
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10_000);

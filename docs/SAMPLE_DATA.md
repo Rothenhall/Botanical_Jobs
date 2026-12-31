@@ -6,6 +6,7 @@ Until the backend exists, sample data answers the API calls. It sits between the
 |---|---|
 | `handlers.ts` | One answer for every call in the contract |
 | `state.ts` | What it remembers. Changes stay in your browser across reloads |
+| `reply.ts` | What the agent answers in the chat |
 | `agent.ts` | Moves applications along by the clock, as the real agent would |
 | `data/` | The made-up person, companies and formats |
 | `assets/` | Preview pictures of the formats |
@@ -34,6 +35,7 @@ sampleData.set("listFormats", "offline") // no connection
 sampleData.set("listFormats", "empty")   // nothing in the list
 sampleData.set("listFormats", null)      // back to normal
 sampleData.newAccount()                  // nothing saved, for onboarding
+sampleData.emptyAccount()                // set up, but nothing found or sent yet, for empty screens
 sampleData.reset()                       // start the sample over
 ```
 

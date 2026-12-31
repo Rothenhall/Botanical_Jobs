@@ -1,0 +1,123 @@
+.picker { height: 100%; min-height: 0; container: picker / inline-size; }
+.layout { display: grid; height: 100%; min-height: 0; gap: 14px; grid: "bar bar" auto "grid side" minmax(0, 1fr) / minmax(0, 1fr) 262px; }
+
+/* Filters */
+.bar { grid-area: bar; display: flex; align-items: center; gap: 10px 14px; }
+.bar > p { color: var(--soft); font-size: 14px; white-space: nowrap; }
+.bar > .note { color: var(--warn); white-space: normal; }
+.filters { flex: 1; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.filters span { display: flex; gap: 6px; }
+.filters button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: 23px; background: var(--p2); white-space: nowrap; cursor: pointer; transition: color var(--t-hoverIn), scale var(--t-press); }
+.filters button:active { scale: 0.98; }
+.filters button:disabled { opacity: 0.4; cursor: default; }
+.filters [aria-pressed="true"] { color: var(--dark); }
+
+/* Formats. The picture lies over the button, so that its own buttons can be pressed too. */
+.scroll { grid-area: grid; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; border-radius: var(--radius-panel) var(--radius-panel) 0 0; scrollbar-width: thin; scrollbar-color: var(--p3) transparent; }
+.grid { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; padding: 0 0 14px; list-style: none; }
+.item { display: grid; min-width: 0; }
+.card { position: relative; display: flex; border-radius: var(--radius-panel); background: var(--p2); transition: background-color var(--t-hoverIn), scale var(--t-press); }
+@media (hover: hover) { .card:hover { background: var(--card-hover); } }
+.card:has(.pick:active) { scale: 0.985; }
+.card.picked { background: var(--card-picked); }
+.pick { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 8px; border: 0; border-radius: inherit; background: none; text-align: start; cursor: pointer; }
+.pick:focus-visible { outline-offset: -2px; }
+.hole { display: block; width: 100%; aspect-ratio: 476 / 674; }
+.over { position: absolute; top: 8px; right: 8px; left: 8px; pointer-events: none; }
+.over button { pointer-events: auto; }
+.card .zoom { --fill: rgb(20 21 24 / 0.86); position: absolute; right: 6px; bottom: 6px; color: #fff; }
+.preview { display: block; width: 100%; aspect-ratio: 476 / 674; overflow: hidden; border-radius: 10px; background: var(--p3); }
+.preview img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--t-arrive); }
+.loading { background: linear-gradient(100deg, var(--p2) 40%, var(--hover) 50%, var(--p2) 60%) 0 / 300% 100%; animation: sheen 4s linear infinite; }
+@keyframes sheen { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+.ready { background: #fff; }
+.preview.ready img { opacity: 1; }
+.preview.failed { display: grid; align-content: center; justify-items: center; gap: 12px; text-align: center; }
+.failed b { font-weight: 500; }
+.failed button { --fill: var(--tick); }
+.words { display: grid; gap: 4px; padding: 11px 3px 6px; color: var(--soft); font-size: 14px; line-height: 1.35; }
+.words b { display: flex; align-items: flex-start; gap: 9px; color: var(--ink); font-size: 16px; font-weight: 500; line-height: 22px; }
+.words b > span { flex: 1; }
+.words .short { display: block; margin-bottom: 2px; color: var(--ink); font-size: 13.5px; }
+.picked .words { color: var(--quiet); }
+.tick { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--tick); transition: background-color var(--t-arrive); }
+.tick::after { content: ""; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230a0a0b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3.2L13 4.8'/%3E%3C/svg%3E"); clip-path: inset(0 100% 0 0); }
+.picked .tick { background: #fff; }
+.picked .tick::after { clip-path: inset(0); transition: clip-path var(--t-arrive); }
+.none { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; height: 100%; min-height: 220px; color: var(--soft); text-align: center; }
+.none h2 { color: var(--ink); font-size: 22px; }
+.none button { margin-top: 8px; }
+
+/* Photo and advice */
+.side { grid-area: side; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding-bottom: 4px; scrollbar-width: none; }
+.side section { padding: 18px; border-radius: var(--radius-panel); background: var(--p2); color: var(--soft); line-height: 1.45; }
+.who { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 14px; margin-bottom: 14px; }
+.who h2 { align-self: end; margin-bottom: 8px; color: var(--ink); }
+.who small { display: inline-block; color: var(--soft); font-size: 14px; font-weight: 400; }
+.who > div { display: flex; flex-wrap: wrap; gap: 6px; align-self: start; }
+.who button { padding-inline: 12px; }
+.face { grid-row: span 2; display: grid; place-items: center; width: 76px; height: 95px; overflow: hidden; border-radius: 14px; background: var(--p3); transition: opacity var(--t-arrive); }
+.face img { width: 100%; height: 100%; object-fit: cover; animation: show var(--t-arrive); }
+@keyframes show { from { opacity: 0; } }
+.face[data-busy] { opacity: 0.5; }
+.side .wrong { margin-bottom: 12px; color: var(--wrong); }
+.side .hint { margin-bottom: 12px; color: var(--ink); }
+.side dl { display: grid; gap: 10px; margin-top: 10px; }
+.side dt { color: var(--ink); }
+.side dd { margin: 0; }
+.link { padding: 4px 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: start; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.4); text-underline-offset: 4px; cursor: pointer; }
+.link:hover { text-decoration-color: currentColor; }
+
+/* One format, larger. The picture is 476 pixels wide, so it is never shown wider. */
+.window { display: grid; grid-template-columns: min(476px, 62%) minmax(0, 1fr); align-items: start; gap: 26px; }
+.sheet .preview { border-radius: 8px; }
+.about { position: sticky; top: 14px; display: grid; gap: 10px; font-size: 16px; }
+.about .lead { color: var(--ink); }
+.foot { position: sticky; bottom: 0; display: flex; align-items: center; gap: 4px; margin: 0 -24px -24px; padding: 12px 24px 16px 16px; background: var(--p1); }
+.foot span { color: var(--soft); font-size: 14px; white-space: nowrap; }
+.foot button span { color: inherit; font-size: inherit; }
+.foot p { flex: 1; padding-inline: 10px; color: var(--warn); font-size: 14px; }
+
+@container picker (max-width: 1080px) { .filters { gap: 8px 10px; } .filters span { gap: 4px; } .filters button { padding-inline: 11px; font-size: 14px; } .layout { grid-template-columns: minmax(0, 1fr) 244px; } }
+@container picker (max-width: 820px) { .layout { grid-template-columns: minmax(0, 1fr) 220px; } }
+@media (max-height: 780px) {
+  .side { gap: 8px; }
+  .side section { padding: 13px 15px; font-size: 14px; line-height: 1.4; }
+  .who { grid-template-columns: 60px minmax(0, 1fr); margin-bottom: 10px; }
+  .who h2 { margin-bottom: 6px; font-size: 17px; }
+  .face { width: 60px; height: 75px; }
+  .side dl { gap: 6px; margin-top: 6px; }
+}
+/* A phone: the photo first, then filters that stay in view, and everything scrolls together */
+@container picker (max-width: 640px) {
+  .layout { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .side { flex: none; order: -1; gap: 0; overflow: visible; padding: 0; border-radius: var(--radius-panel); background: var(--p2); }
+  .side section { padding: 12px 14px; background: none; font-size: 14px; line-height: 1.4; }
+  .side .warning { padding-top: 0; }
+  .custom { display: none; }
+  .who { grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .who h2 { align-self: center; margin: 0; font-size: 16px; }
+  .who small { display: block; }
+  .who > div { flex-wrap: nowrap; align-self: center; }
+  .face { grid-row: auto; width: 44px; height: 55px; border-radius: 10px; }
+  .side dl { gap: 4px; margin: 0; }
+  .side :is(dt, dd) { display: inline; }
+  .side dt::after { content: ":\00a0"; }
+  .bar { position: sticky; z-index: 3; top: 0; flex: none; flex-wrap: wrap; gap: 6px 10px; padding: 8px 0; background: var(--picker-ground, var(--frame)); }
+  .filters { flex: 1 1 100%; gap: 6px; }
+  .filters span { gap: 5px; }
+  .filters button { min-height: 38px; padding: 5px 10px; }
+  .bar > p { position: absolute; right: 2px; bottom: 8px; line-height: 38px; }
+  .bar > .note { position: static; flex: 1 1 100%; line-height: 1.4; }
+  .scroll { flex: none; overflow: visible; padding: 0; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .words { padding: 9px 1px 5px; }
+  .words b { gap: 7px; font-size: 15px; }
+  .words .short { font-size: 13px; }
+  .none { height: auto; min-height: 300px; }
+}
+@container picker (max-width: 350px) { .filters, .filters span { gap: 4px; } .filters button { padding-inline: 8px; font-size: 13px; } }
+@media (max-width: 640px) {
+  .window { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .about { position: static; gap: 6px; font-size: 15px; }
+}

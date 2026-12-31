@@ -15,7 +15,26 @@ h2 { font-size: 18px; line-height: 1.25; }
 button, input, textarea, select { font: inherit; color: inherit; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; animation: ring-in var(--t-focus); }
+@keyframes ring-in { from { outline-offset: 9px; outline-color: transparent; } }
+
+/* Anything pressable. The colour grows from the cursor (see PointerMotion) and fades when the cursor leaves. */
+[data-fill] { position: relative; isolation: isolate; }
+[data-fill]::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--fill-hover, var(--tint)); opacity: 0; pointer-events: none; transition: opacity var(--t-hoverOut); }
+@media (hover: hover) { [data-fill]:hover:not(:disabled)::before { opacity: 1; transition: opacity var(--t-hoverIn); } }
+[data-fill]:is([aria-current], [data-current])::before { background: var(--sel); opacity: 1; }
+[data-fill][aria-pressed="true"]::before { background: #fff; opacity: 1; }
+
+/* The tick draws itself */
+input[type="checkbox"] { appearance: none; display: grid; flex: none; place-items: center; width: 22px; height: 22px; margin: 0; border-radius: 7px; background: var(--hover); cursor: pointer; transition: background-color var(--t-arrive), scale var(--t-press); }
+input[type="checkbox"]:active { scale: 0.9; }
+input[type="checkbox"]:checked { background: #fff; }
+input[type="checkbox"]::after { content: ""; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230a0a0b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3.2L13 4.8'/%3E%3C/svg%3E"); clip-path: inset(0 100% 0 0); }
+input[type="checkbox"]:checked::after { clip-path: inset(0); transition: clip-path var(--t-arrive); }
+
+/* A light passes over words while the agent is busy */
+[data-sheen] { background: linear-gradient(100deg, var(--sheen, var(--quiet)) 42%, #7d7e86 50%, var(--sheen, var(--quiet)) 58%) 0 / 300% 100%; background-clip: text; color: transparent !important; animation: sheen 4s linear infinite; }
+@keyframes sheen { from { background-position: 100% 0; } to { background-position: -50% 0; } }
 
 /* For screen readers only */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

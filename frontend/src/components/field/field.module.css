@@ -1,0 +1,17 @@
+.field { display: grid; gap: 8px; min-width: 0; }
+.field :is(input, textarea, select) { width: 100%; min-width: 0; padding: 13px 17px; border: 1px solid transparent; border-radius: var(--radius-inner); background-color: var(--p2); transition: background-color var(--t-focus), border-color var(--t-focus); }
+.field textarea { line-height: 1.5; resize: none; scrollbar-width: thin; scrollbar-color: var(--p3) transparent; }
+.field :is(input, textarea, select):hover { border-color: rgb(255 255 255 / 0.16); }
+.field :is(input, textarea, select):focus { background-color: var(--field); }
+.field [aria-invalid] { border-color: var(--stop); }
+.above { color: var(--soft); font-size: 14px; }
+
+.floating { position: relative; }
+.field select { appearance: none; padding-right: 40px; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a5a6ab' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-position: right 12px center; background-repeat: no-repeat; background-size: 20px; cursor: pointer; }
+.floating :is(input, select) { min-height: 58px; padding-top: 25px; padding-bottom: 7px; }
+.floating label { position: absolute; top: 7px; left: 18px; color: var(--soft); font-size: 13px; line-height: 18px; pointer-events: none; transform-origin: 0 0; transition: transform var(--t-field); }
+.floating:has(input:placeholder-shown:not(:focus)) label { transform: translateY(12px) scale(1.2); }
+
+.field .under { color: var(--soft); font-size: 14px; line-height: 1.4; }
+.field .problem { color: var(--wrong); animation: say var(--t-content); }
+@keyframes say { from { opacity: 0; transform: translateY(6px); } }

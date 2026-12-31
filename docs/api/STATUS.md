@@ -2,7 +2,7 @@
 
 > Generated from docs/api/openapi.yaml by `npm run api:generate`. Do not edit.
 
-Contract version **0.2.0**. 57 calls: 57 on sample data, 0 built, 0 live.
+Contract version **0.5.0**. 58 calls: 58 on sample data, 0 built, 0 live.
 
 | Status | Meaning |
 |---|---|
@@ -68,6 +68,7 @@ What the agent knows about the person, and their rules.
 | `GET /profile`<br>getProfile | Read the person's rules and picks | mock | profile, formats, onboarding, all |
 | `PUT /profile`<br>saveProfile | Save the person's rules and picks | mock<br>Reported built | profile, onboarding |
 | `POST /onboarding/complete`<br>completeOnboarding | Finish setting up | mock | onboarding |
+| `POST /onboarding/matches`<br>findFirstMatches | Find the first jobs that fit | mock | onboarding |
 | `GET /facts`<br>listFacts | List saved facts | mock | profile, onboarding |
 | `POST /facts`<br>addFact | Add a fact | mock | profile, onboarding |
 | `PATCH /facts/{id}`<br>updateFact | Change a fact | mock | profile, onboarding |

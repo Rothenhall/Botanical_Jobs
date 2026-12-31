@@ -3,7 +3,7 @@
 Shows what the agent is doing, and stops it if needed.
 
 **Address:** On every page  
-**Built:** yes, in `src/features/shell`. The agent's ring opens the chat once the chat is built
+**Built:** yes, in `src/features/shell`. The agent's ring opens [the chat](agent-chat.md)
 
 ## What it shows
 

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { emptyAccount } from "./help";
 
 const isPhone = () => test.info().project.name === "phone";
 const open = async (page: Page, id?: string, more = "") => {
@@ -169,7 +170,7 @@ test("shows a failure with a way to try again", async ({ page }) => {
 
 test("says you are all caught up when nothing is open", async ({ page }) => {
   await open(page);
-  await Promise.all([page.waitForEvent("load"), page.evaluate(() => (window as unknown as { sampleData: { newAccount: () => void } }).sampleData.newAccount())]);
+  await emptyAccount(page);
   await expect(page.getByRole("heading", { name: "You’re all caught up" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Back to Live Activity" })).toBeVisible();
 });

@@ -1,4 +1,4 @@
-.group { display: flex; flex: none; padding: 3px; border-radius: 22px; background: var(--p2); }
+.group { position: relative; display: flex; flex: none; padding: 3px; border-radius: 22px; background: var(--p2); }
 .option {
   position: relative; flex: 1 0 auto; min-height: 38px; padding: 6px 13px; border: 0; border-radius: 19px;
   background: none; color: var(--soft); font-size: 15px; white-space: nowrap; cursor: pointer;
@@ -6,7 +6,7 @@
 }
 .option:hover { color: var(--ink); }
 .option:active { scale: 0.97; }
-.option[aria-pressed="true"] { color: #0a0a0b; }
+.option[aria-pressed="true"] { color: var(--dark); }
 .option span { position: relative; }
 .option b { margin-left: 6px; font-weight: 500; }
-.highlight { position: absolute; inset: 0; border-radius: 19px; background: #fff; }
+.highlight { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 19px; background: #fff; }

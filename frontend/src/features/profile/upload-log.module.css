@@ -1,0 +1,14 @@
+.log { position: relative; }
+.pop {
+  position: absolute; z-index: 9; top: 100%; right: 0; width: min(380px, 80vw); padding: 16px 10px 10px; border-radius: var(--radius-panel); background: var(--p3); box-shadow: 0 24px 60px #000;
+  opacity: 0; visibility: hidden; translate: 0 -6px; scale: 0.94; transform-origin: calc(100% - 22px) 0; transition: opacity var(--t-leave), visibility 0s 0.18s, translate var(--t-leave), scale var(--t-leave);
+}
+.log:not([data-shut]):is(:hover, :focus-within) .pop { opacity: 1; visibility: visible; translate: 0 0; scale: 1; transition: opacity var(--t-arrive) 0.04s, visibility 0s 0.04s, translate var(--t-tip) 0.04s, scale var(--t-tip) 0.04s; }
+.pop h2 { padding: 0 10px 8px; font-size: 15px; }
+.pop p { padding: 0 10px 8px; color: var(--soft); font-size: 14px; }
+.pop ul { padding: 0; list-style: none; }
+.pop li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-right: 10px; border-radius: var(--radius-inner); }
+.pop button { padding: 8px 10px; border: 0; border-radius: inherit; background: none; color: var(--soft); font-size: 14px; line-height: 1.35; text-align: start; cursor: pointer; }
+.pop b { display: block; color: var(--ink); font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
+.pop [data-status="failed"] span { color: var(--wrong); }
+.pop time { color: var(--soft); font-size: 13px; }

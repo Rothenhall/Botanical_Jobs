@@ -7,13 +7,13 @@ One page per screen: what it is for, which calls it makes, and every state it ne
 | [Top bar and navigation](top-bar.md) | On every page | Shows what the agent is doing, and stops it if needed. | Yes |
 | [Live Activity](live-activity.md) | `/` | The first page: what the agent is doing now, and what needs you. | Yes |
 | [Needs Attention](needs-attention.md) | `/attention` | One decision at a time: the list on the left, the full problem on the right. | Yes |
-| [Pipeline](pipeline.md) | `/pipeline` | Every application, by stage. | Not yet |
-| [Application details](application-details.md) | `/pipeline/[id]`, a panel beside the board | Everything about one application, including exactly what was sent. | Not yet |
-| [Results](results.md) | `/pipeline/results` | Shows whether better matches get more replies, and where everything stands. | Not yet |
-| [Profile & Sources](profile.md) | `/profile` | What the agent knows, and the person's rules. | Not yet |
-| [Résumé formats](resume-formats.md) | `/profile/formats`, and step 5 of onboarding | Choose the layouts the agent may write in, and add an optional photo. | Not yet |
-| [Onboarding](onboarding.md) | `/welcome` | Six short steps from a résumé to a working agent. | Not yet |
-| [Agent chat](agent-chat.md) | A side panel on every page | Ask the agent instead of looking for it. | Not yet |
+| [Pipeline](pipeline.md) | `/pipeline` | Every application, by stage. | Yes |
+| [Application details](application-details.md) | `/pipeline/[id]`, a panel beside the board | Everything about one application, including exactly what was sent. | Yes |
+| [Results](results.md) | `/pipeline/results` | Shows whether better matches get more replies, and where everything stands. | Yes |
+| [Profile & Sources](profile.md) | `/profile` | What the agent knows, and the person's rules. | Yes |
+| [Résumé formats](resume-formats.md) | `/profile/formats`, and step 5 of onboarding | Choose the layouts the agent may write in, and add an optional photo. | Yes |
+| [Onboarding](onboarding.md) | `/welcome` | Six short steps from a résumé to a working agent. | Yes |
+| [Agent chat](agent-chat.md) | A side panel on every page | Ask the agent instead of looking for it. | Yes |
 
 ## On every screen
 

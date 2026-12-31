@@ -3,7 +3,7 @@
 What the agent knows, and the person's rules.
 
 **Address:** `/profile`  
-**Built:** not yet
+**Built:** yes, in `src/features/profile`
 
 ## What it shows
 
@@ -30,12 +30,15 @@ What the agent knows, and the person's rules.
 
 - Reading, ready, couldn't read
 - Two values that disagree
+- A value the agent may have read wrongly (`unsure`): **Check this**, until it is saved
 - No default résumé
 - Nothing saved yet
 - Loading, failed
 
 ## Rules
 
+- What needs the person comes first: values that disagree, then ones to check.
+- `?know=preferences` opens the rules. Each rule has its own window.
 - One card takes files, text and links. The upload log sits behind its info icon.
 - Each entry shows where it came from.
 - Read the profile just before saving a rule, because `saveProfile` replaces all of it.

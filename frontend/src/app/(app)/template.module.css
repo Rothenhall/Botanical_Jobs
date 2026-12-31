@@ -1,2 +1,0 @@
-.screen { height: 100%; animation: arrive var(--t-content); }
-@keyframes arrive { from { opacity: 0; transform: translateY(8px); } }

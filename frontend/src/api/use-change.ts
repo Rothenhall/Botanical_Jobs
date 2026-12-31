@@ -6,6 +6,8 @@ import { refreshAll } from "./queries";
 import { useToast } from "@/components/toast/toast";
 
 interface Change<Input, Result> {
+  /** Set this when another part of the page wants to know the change is under way, with `useMutationState`. Changes with the same key are sent one after another. */
+  key?: string[];
   /** Make the change through the API. */
   run: (input: Input) => Promise<Result>;
   /** What to tell the person once it is done. */
@@ -17,7 +19,7 @@ interface Change<Input, Result> {
 }
 
 /** A change the person can take back. Shows a message with Undo for as long as the backend allows it. */
-export function useChange<Input, Result extends { undo?: Schemas["Undo"] | null }>({ run, done, onDone, onUndone }: Change<Input, Result>) {
+export function useChange<Input, Result extends { undo?: Schemas["Undo"] | null }>({ key, run, done, onDone, onUndone }: Change<Input, Result>) {
   const client = useQueryClient(), toast = useToast();
 
   const undo = async (token: string, input: Input) => {
@@ -27,6 +29,8 @@ export function useChange<Input, Result extends { undo?: Schemas["Undo"] | null 
   };
 
   return useMutation({
+    mutationKey: key,
+    scope: key && { id: key.join() },
     mutationFn: run,
     onSuccess: ({ undo: back }, input) => {
       onDone?.(input);

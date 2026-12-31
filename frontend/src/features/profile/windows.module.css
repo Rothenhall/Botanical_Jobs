@@ -1,0 +1,9 @@
+.from { color: var(--soft); font-size: 14px; }
+.link { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; overflow-wrap: anywhere; text-align: start; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.4); text-underline-offset: 4px; cursor: pointer; }
+.link:hover { text-decoration-color: currentColor; }
+.found { display: grid; gap: 8px; padding: 0; list-style: none; }
+.paper { width: 100%; height: min(62vh, 760px); border: 0; border-radius: 6px; background: #fff; }
+div.paper { background: none; }
+.text { max-height: 46vh; padding: 14px 16px; overflow: auto; border-radius: var(--radius-inner); background: var(--p2); font: inherit; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; scrollbar-width: thin; scrollbar-color: var(--p3) transparent; }
+.side { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+@media (max-width: 480px) { .side { grid-template-columns: 1fr 1fr; } .side > :first-child { grid-column: 1 / -1; } }

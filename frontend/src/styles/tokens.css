@@ -7,17 +7,56 @@
   --p1: #151618;
   --p2: #1e1f22;
   --p3: #2b2c31;
+  --floating: rgb(44 45 51 / 0.94); /* messages */
+  --veil: rgb(3 3 4 / 0.66); /* over the page, behind a dialog */
   --line: rgb(255 255 255 / 0.09);
   --tint: rgb(255 255 255 / 0.07);
+  --hover: #3a3b42; /* a button under the cursor */
+  --sel: #35363d;   /* the open one of a list */
+  --card-hover: #26272b; /* a card under the cursor, and a picked one */
+  --card-picked: #3d3f47;
+  --tick: #4a4b53;  /* an empty tick box on a card */
+  --field: #34353c; /* a field being typed in, and small floating labels */
 
   /* Text */
   --ink: #f5f5f3;
   --soft: #a5a6ab;
+  --dark: #0a0a0b;  /* on white and on amber */
+  --bright: #ecece8; /* the main button */
+  --quiet: #c6c7cc; /* between the two: small words inside something bright or floating */
+  --wrong: #ff9b90; /* what is wrong with a field */
 
   /* Meaning. Never decoration. */
   --warn: #ffb84d; /* needs you */
   --stop: #ff6a5a; /* stop, or failed */
   --ok: #62d8a0;   /* running, or done */
+  --warn-deep: #3a2a10;  /* behind amber text */
+  --ok-deep: #0f6d42;    /* green text on white */
+  --stop-deep: #43181a;   /* behind red text */
+  --stop-strong: #c5352b; /* a red button under the cursor */
+  --marker: #8a5f17;     /* swept over what was just added */
+
+  /* The light in the corner of each tile on Live */
+  --glow-play: #213a86;
+  --glow-hand: #7a1f1a;
+  --glow-ask: #7d4f0e;
+  --glow-done: #125c3e;
+
+  /* The drawn page of a résumé */
+  --paper: #f4f1eb;
+  --paper-ink: #16171a;
+  --paper-soft: #4c4d52;
+  --paper-line: #cfccc4;
+  --scan: #ff7a55;
+
+  /* Charts. Checked together, so people who see colours differently can tell them apart. */
+  --chart-sent: #b4b6bd;
+  --chart-replied: #22a06b;
+  --chart-limit: #ff725c;
+  --chart-reply: #4a8df0;
+  --chart-interview: #c78a1e;
+  --chart-waiting: #6c6e78;
+  --chart-rejected: #d9503f;
 
   /* Shape and spacing */
   --gap: 10px;

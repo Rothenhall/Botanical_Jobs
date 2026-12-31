@@ -1,7 +1,7 @@
 // Generated from docs/api/openapi.yaml by `npm run api:generate`. Do not edit.
 
 export const apiBase = "/api/jobs";
-export const contractVersion = "0.2.0";
+export const contractVersion = "0.5.0";
 
 type Operation = { method: "get" | "post" | "put" | "patch" | "delete"; path: string; success: number; status: "mock" | "built" | "live" };
 
@@ -34,6 +34,7 @@ const all = {
   getProfile: { method: "get", path: "/profile", success: 200, status: "mock" },
   saveProfile: { method: "put", path: "/profile", success: 200, status: "mock" },
   completeOnboarding: { method: "post", path: "/onboarding/complete", success: 200, status: "mock" },
+  findFirstMatches: { method: "post", path: "/onboarding/matches", success: 200, status: "mock" },
   listFacts: { method: "get", path: "/facts", success: 200, status: "mock" },
   addFact: { method: "post", path: "/facts", success: 201, status: "mock" },
   updateFact: { method: "patch", path: "/facts/{id}", success: 200, status: "mock" },

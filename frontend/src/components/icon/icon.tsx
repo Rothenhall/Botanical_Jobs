@@ -17,6 +17,14 @@ const shapes = {
   search: <><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></>,
   file: <><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4"/></>,
   check: <><path d="m5 12.5 4.5 4.5L19 7.5"/></>,
+  plus: <path d="M12 5v14M5 12h14"/>,
+  dash: <path d="M7 12h10"/>,
+  info: <><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></>,
+  link: <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>,
+  send: <path d="M12 19V5M6 11l6-6 6 6"/>,
+  upload: <path d="M12 16V4M7 9l5-5 5 5M4 17v3h16v-3"/>,
+  trash: <path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>,
+  expand: <path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>,
   download: <path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>,
 } satisfies Record<string, ReactNode>;
 

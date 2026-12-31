@@ -1,0 +1,36 @@
+/* One surface with a step in it: the text sits on the taller half, the picture runs to the edge of the other */
+.welcome { --R: var(--radius-frame); position: relative; isolation: isolate; display: flex; height: 100%; overflow: hidden; container: welcome / size; }
+.welcome::before, .welcome::after { content: ""; position: absolute; z-index: -2; border-radius: var(--R); background: var(--p1); }
+.welcome::before { inset: 110px 10px 10px; }
+.welcome::after { top: 10px; left: 10px; width: 50%; height: 180px; }
+.joint { position: absolute; z-index: -2; top: 84px; left: calc(50% + 10px); width: var(--R); height: var(--R); background: radial-gradient(circle at 100% 0, transparent calc(var(--R) - 0.5px), var(--p1) var(--R)); }
+.picture { position: absolute; z-index: -1; right: 10px; bottom: 10px; width: 66%; height: calc(100% - 20px); overflow: hidden; border-radius: 0 0 var(--R) 0; mask: linear-gradient(90deg, transparent 4%, #000 40%); transition: translate var(--t-glide); animation: rise var(--t-intro); }
+.picture img { object-fit: cover; object-position: 62% 50%; }
+@keyframes rise { from { opacity: 0; filter: blur(8px); transform: scale(1.03); } }
+.copy { display: grid; grid-template-rows: auto 1fr auto auto auto auto; gap: 22px; width: min(620px, 48%); padding: 42px 0 46px 54px; }
+.copy h1 { align-self: end; font-size: clamp(42px, 5.4vw, 84px); line-height: 0.98; letter-spacing: -0.045em; }
+.lead { max-width: 40ch; color: var(--soft); font-size: 18px; }
+.copy .go { min-height: 54px; padding: 12px 26px; border-radius: 27px; font-size: 16px; }
+.soft { color: var(--soft); }
+
+/* Kinds of work, drifting past */
+.work { overflow: hidden; mask: linear-gradient(90deg, transparent, #000 8% 88%, transparent); }
+.work > div { display: flex; width: max-content; animation: drift 48s linear infinite; }
+.work:hover > div { animation-play-state: paused; }
+@keyframes drift { to { transform: translateX(-50%); } }
+.work p { display: flex; gap: 26px; padding-right: 26px; }
+.work span { display: flex; align-items: center; gap: 9px; color: var(--soft); white-space: nowrap; }
+.work img { width: 30px; height: 30px; border-radius: 9px; }
+
+@media (min-width: 700px) and (max-height: 700px) { .copy { gap: 16px; padding-block: 28px 30px; } .copy h1 { font-size: 52px; } }
+/* A phone: the picture on top, the words below it */
+@media (max-width: 699px) {
+  .welcome::before { inset: 8px; }
+  .welcome::after, .joint, .work { display: none; }
+  .picture { top: 76px; right: 8px; bottom: auto; width: calc(100% - 16px); height: calc(52% - 76px); border-radius: 0; mask: linear-gradient(#000 55%, transparent); }
+  .picture img { object-position: 58% 20%; }
+  .copy { grid-template-rows: auto 1fr auto auto auto; gap: 16px; width: 100%; padding: 26px 26px 30px; }
+  .copy h1 { font-size: 42px; }
+  .lead { font-size: 16px; }
+  .copy .go { width: 100%; }
+}

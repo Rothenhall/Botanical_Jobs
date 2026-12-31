@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { emptyAccount } from "./help";
 
 // Every test starts with a fresh browser, so the sample data starts over each time.
 const list = (page: Page, name: string) => page.getByRole("list", { name, exact: true }).filter({ visible: true });
@@ -22,8 +23,8 @@ test("fits the window at every size, without scrolling", async ({ page }) => {
   await expect(list(page, "Needs attention").getByRole("listitem").first()).toBeVisible();
   for (const [width, height] of [[1720, 1000], [1440, 900], [1280, 720], [1366, 660], [1024, 768], [820, 1180], [768, 1024], [430, 932], [390, 844], [360, 740]]) {
     await page.setViewportSize({ width, height });
-    await page.waitForTimeout(250);
-    const wrong = await page.evaluate(() => {
+    // New rows rise into place first, so this waits until nothing is cut off, and fails if something stays that way
+    await expect.poll(() => page.evaluate(() => {
       const screen = document.querySelector("#screen")!, found: string[] = [];
       if (screen.scrollHeight > screen.clientHeight + 1) found.push(`the screen scrolls by ${screen.scrollHeight - screen.clientHeight}`);
       for (const item of screen.querySelectorAll("button, a, h2")) {
@@ -31,8 +32,7 @@ test("fits the window at every size, without scrolling", async ({ page }) => {
         if (box.width && panel && (box.right > panel.right + 1 || box.bottom > panel.bottom + 1)) found.push(`"${item.textContent || item.getAttribute("aria-label")}" is cut off`);
       }
       return found;
-    });
-    expect(wrong, `${width} x ${height}`).toEqual([]);
+    }), { message: `${width} x ${height}`, timeout: 3000 }).toEqual([]);
   }
 });
 
@@ -118,7 +118,7 @@ test("each part fails on its own, and Try again brings it back", async ({ page }
 test("a new account sees what will appear, not blank boxes", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("Running", { exact: true })).toBeVisible();
-  await Promise.all([page.waitForEvent("load"), page.evaluate(() => (window as unknown as { sampleData: { newAccount: () => void } }).sampleData.newAccount())]);
+  await emptyAccount(page);
   await expect(page.getByText("Nothing needs you right now.")).toBeVisible();
   await expect(page.getByRole("region", { name: "Current application" }).getByRole("heading")).toHaveText("Paused");
   await expect(page.getByRole("button", { name: "Resume the agent" })).toBeVisible();
@@ -137,7 +137,8 @@ test("asks for hidden lists only when they are opened", async ({ page }) => {
 
 test("has no accessibility faults a machine can find, and no errors in the console", async ({ page }) => {
   const errors: string[] = [];
-  page.on("console", (message) => { if (["error", "warning"].includes(message.type())) errors.push(message.text()); });
+  // Next.js fetches the styles of nearby screens early, and Chrome notes when they are not used within seconds. That is on purpose.
+  page.on("console", (message) => { if (["error", "warning"].includes(message.type()) && !message.text().includes("was preloaded using link preload")) errors.push(message.text()); });
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await expect(list(page, "Needs attention").getByRole("listitem").first()).toBeVisible();

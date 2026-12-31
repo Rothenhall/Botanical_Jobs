@@ -4,9 +4,9 @@ import { commonFacts, sampleProfile } from "./data/profile";
 import type { Schemas } from "./types";
 
 const KEY = "botanical-sample";
-const VERSION = 2; // raise it when the shape below changes, so old copies are thrown away
+const VERSION = 5; // raise it when the shape below changes, so old copies are thrown away
 const DAY = 86_400_000;
-export const UNDO_MS = 8000;
+export const UNDO_MS = 12_000;
 
 export type State = ReturnType<typeof sample>;
 export const iso = (t = Date.now()) => new Date(t).toISOString();
@@ -30,10 +30,10 @@ function sample() {
   };
 }
 
-/** A brand new account: nothing saved, nothing sent. */
-function empty(): State {
+/** A brand new account: nothing saved, nothing sent. `ready` has finished setting up, but the agent has found nothing yet. */
+function empty(ready = false): State {
   const s = sample();
-  return { ...s, agent: { ...s.agent, status: "paused", since: iso() }, applications: [], decisions: [], activity: [], profile: { ...s.profile, name: "", preferences: { ...s.profile.preferences, targetRoles: [], locations: [], minimumPay: null } }, autoSubmit: false, onboardedAt: null, facts: [], answers: [], links: [], documents: [], sources: [] };
+  return { ...s, agent: { ...s.agent, status: "paused", since: iso() }, applications: [], decisions: [], activity: [], profile: { ...s.profile, name: "", preferences: { ...s.profile.preferences, targetRoles: [], locations: [], minimumPay: null } }, autoSubmit: false, onboardedAt: ready ? iso() : null, facts: [], answers: [], links: [], documents: [], sources: [] };
 }
 
 const storage = typeof localStorage === "undefined" ? null : localStorage;
@@ -46,7 +46,7 @@ function load(): State {
 }
 export let state = load();
 export function save() { try { storage?.setItem(KEY, JSON.stringify(state)); } catch { /* full or blocked: keep going in memory */ } }
-export function reset(to: "sample" | "new account" = "sample") { state = to === "sample" ? sample() : empty(); undos.clear(); save(); }
+export function reset(to: "sample" | "new account" | "empty account" = "sample") { state = to === "sample" ? sample() : empty(to === "empty account"); undos.clear(); save(); }
 
 /* Undo: a copy of everything the person can change, kept until its time is up */
 const undos = new Map<string, { copy: string; until: number }>();
@@ -95,10 +95,20 @@ export function profile(): Schemas["ProfileResponse"] {
 export const fact = (label: string) => state.facts.find((f) => f.label.toLowerCase() === label.toLowerCase());
 
 /* Finding new jobs */
-export function discover() {
+/** The first three during setup, in the roles and places the person has just chosen. Asking again starts over. */
+export function firstMatches() {
+  const { targetRoles, locations } = state.profile.preferences;
+  state.applications = []; state.discovered = 0;
+  discover(3);
+  state.applications.forEach((a, i) => {
+    if (targetRoles.length) a.role = targetRoles[i % targetRoles.length].replace(/(^|[ -])([a-z])/g, (letter) => letter.toUpperCase());
+    if (locations.length) a.place = locations[i % locations.length];
+  });
+}
+export function discover(most = 2) {
   const excluded = state.profile.preferences.excludedCompanies.map((c) => c.toLowerCase());
-  const next = undiscovered.slice(state.discovered, state.discovered + 2).filter(([company]) => !excluded.includes(company.toLowerCase()));
-  state.discovered += 2;
+  const next = undiscovered.slice(state.discovered, state.discovered + most).filter(([company]) => !excluded.includes(company.toLowerCase()));
+  state.discovered += most;
   for (const [company, role, score] of next) state.applications.push(newApplication(company, role, Date.now(), { score, timeline: [{ at: iso(), text: `Found by the agent, ${score}% match`, kind: "normal" }] }));
   return next.length;
 }

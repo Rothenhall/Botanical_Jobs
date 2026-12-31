@@ -6,10 +6,6 @@ export type Question = Schemas["QuestionDecision"];
 export type Manual = Schemas["ManualDecision"];
 export type Review = Schemas["ReviewDecision"];
 
-/** `steps` is everything that is not a question: manual steps, and applications waiting for an OK */
-export type Show = "all" | "questions" | "steps";
-export const filtered = (all: Decision[], show: Show) => all.filter((d) => show === "all" || (show === "questions") === (d.kind === "question"));
-
 /** A rough guess at the work left, so the list feels finite */
 export function effort(all: Decision[]) {
   const minutes = all.reduce((sum, d) => sum + (d.kind === "question" ? (d.options.length || d.conflict ? 0.5 : 3) : 1), 0);

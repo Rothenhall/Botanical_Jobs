@@ -1,11 +1,9 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { AnimatePresence } from "motion/react";
-import * as m from "motion/react-m";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import agentRing from "@/assets/agent-ring.webp";
 import { queries } from "@/api/queries";
 import { Button, ButtonLink, OutsideLink } from "@/components/button/button";
@@ -13,24 +11,32 @@ import { Cover, CoverStack } from "@/components/cover/cover";
 import { Failed } from "@/components/notice/notice";
 import { Pager } from "@/components/pager/pager";
 import { Bone, BoneRow } from "@/components/skeleton/skeleton";
+import { SkipDialog } from "@/components/skip-dialog/skip-dialog";
 import { classes } from "@/lib/classes";
 import { count, names } from "@/lib/format";
+import { land } from "@/lib/fly";
 import { routes } from "@/lib/routes";
+import { useSwap } from "@/lib/use-swap";
+import { useSwipe } from "@/lib/use-swipe";
 import { steps } from "@/lib/steps";
-import { SLIDE, timing } from "@/styles/motion";
 import { whatNext, type Decision } from "./decisions";
 import { DecisionList } from "./decision-list";
 import { ManualStep } from "./manual-step";
 import styles from "./needs-attention.module.css";
 import { QuestionForm } from "./question-form";
 import { ReviewStep } from "./review-step";
-import { SkipDialog } from "./skip-dialog";
 import { useInbox, type Inbox } from "./use-inbox";
 import { useSettle } from "./use-settle";
 
 export function NeedsAttention() {
   const inbox = useInbox(), { list, decisions, all, current, at, select } = inbox;
-  const sheet = useRef<HTMLElement>(null), shown = useRef(current?.id);
+  const sheet = useRef<HTMLElement>(null), shown = useRef(current?.id), id = current?.id;
+
+  // The cover flies up from the row that was pressed, and the next decision comes in from the side
+  useLayoutEffect(() => { if (id) land(id, sheet.current?.querySelector("header img"), "collapse"); }, [id]);
+  useSwap(sheet, id, inbox.from);
+  const step = (by: number) => select((at + by + decisions.length) % decisions.length);
+  const swipe = useSwipe(sheet, { axis: "x", can: () => decisions.length > 1, onSwipe: step });
 
   // J and K move. Typing in a field, or a question in front of the page, comes first.
   useEffect(() => {
@@ -57,16 +63,11 @@ export function NeedsAttention() {
   return (
     <div className={styles.inbox}>
       <DecisionList inbox={inbox} current={current} />
-      <article ref={sheet} className={styles.case} tabIndex={-1} aria-label={current.title}>
+      <article ref={sheet} data-panel className={styles.case} tabIndex={-1} aria-label={current.title} onPointerDown={swipe}>
         <Heading decision={current} />
         <div className={styles.place}><Pager of="decision" loop page={at + 1} pages={decisions.length} onChange={(to) => select(to - 1)} /></div>
         <div className={styles.sheet}>
-          <AnimatePresence mode="popLayout" initial={false}>
-            <m.div key={current.id} className={styles.moving}
-              initial={{ opacity: 0, x: inbox.from * SLIDE }} animate={{ opacity: 1, x: 0, transition: timing.arrive }} exit={{ opacity: 0, x: inbox.from * -SLIDE, transition: timing.leave }}>
-              <Current decision={current} inbox={inbox} />
-            </m.div>
-          </AnimatePresence>
+          <div key={current.id} className={styles.moving}><Current decision={current} inbox={inbox} /></div>
         </div>
       </article>
     </div>
@@ -112,7 +113,10 @@ function Current({ decision, inbox }: { decision: Decision; inbox: Inbox }) {
           <Button look="outline" onClick={() => setSkipping(true)}>{one ? "Skip this job" : "Skip these jobs"}</Button>
         </div>
       </aside>
-      <SkipDialog open={skipping} onClose={() => setSkipping(false)} companies={applications.map((a) => a.company)} onSkip={(reason, never) => { setSkipping(false); settle.send({ action: "skip", reason, never }); }} />
+      <SkipDialog open={skipping} onClose={() => setSkipping(false)} title={one ? `Skip ${first.company}?` : `Skip ${applications.length} applications?`} company={one ? first.company : undefined}
+        onSkip={(reason, never) => { setSkipping(false); settle.send({ action: "skip", reason, never }); }}>
+        {names(applications.map((a) => a.company))} will move to Finished. You can undo this. A reason helps the agent choose better.
+      </SkipDialog>
     </>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { queries } from "@/api/queries";
 import { Segmented } from "@/components/segmented/segmented";
 import { CurrentApplication } from "./current-application";
 import { ActivityList, ComingUpList, NeedsYouList, SentTodayList, UpNextList } from "./lists";
@@ -15,6 +17,8 @@ type List = "needs" | "due" | "next" | "activity";
  */
 export function LiveActivity() {
   const [list, setList] = useState<List>("needs"), [side, setSide] = useState<"due" | "sent">("due");
+  // The same call as the line about what comes next, so both share one answer
+  const queued = useQuery(queries.applications({ stage: ["queued"], sort: "next", pageSize: 3 })).data?.total;
   const middle = list === "needs" ? "activity" : list;
 
   return (
@@ -25,17 +29,17 @@ export function LiveActivity() {
       <Segmented label="Choose a list" className={styles.phoneTabs} value={list} onChange={setList}
         options={[{ value: "needs", label: "Needs you" }, { value: "due", label: "Coming up" }, { value: "next", label: "Up next" }, { value: "activity", label: "Activity" }]} />
 
-      <section className={styles.needs} aria-label="Needs attention"><NeedsYouList head={<h2>Needs attention</h2>} /></section>
+      <section data-panel className={styles.needs} aria-label="Needs attention"><NeedsYouList head={<h2>Needs attention</h2>} /></section>
 
-      <section className={styles.middle} aria-label="What the agent does">
+      <section data-panel className={styles.middle} aria-label="What the agent does">
         <MiddleList list={middle} head={<>
           <h2 className={styles.phoneTitle}>{{ activity: "Recent activity", next: "Up next", due: "Coming up" }[middle]}</h2>
           <Segmented label="Choose a list" className={styles.tabs} value={middle} onChange={setList}
-            options={[{ value: "activity", label: "Activity" }, { value: "next", label: "Up next" }, { value: "due", label: "Coming up", className: styles.onlyMedium }]} />
+            options={[{ value: "activity", label: "Activity" }, { value: "next", label: "Up next", count: queued }, { value: "due", label: "Coming up", className: styles.onlyMedium }]} />
         </>} />
       </section>
 
-      <section className={styles.side} aria-label="Dates and sent applications">
+      <section data-panel className={styles.side} aria-label="Dates and sent applications">
         <SideList list={side} head={
           <Segmented label="Choose a list" value={side} onChange={setSide} options={[{ value: "due", label: "Coming up" }, { value: "sent", label: "Sent today" }]} />
         } />

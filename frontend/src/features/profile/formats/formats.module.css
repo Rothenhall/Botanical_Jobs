@@ -1,0 +1,20 @@
+.page { display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 10px 6px 0 14px; }
+.page > header { display: flex; align-items: center; gap: 14px; }
+.page > header > div:nth-child(2) { flex: 1; }
+.page h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.03em; }
+.page > header p { margin-top: 4px; color: var(--soft); }
+.rest { flex: 1; min-height: 0; }
+.status { display: flex; align-items: center; gap: 10px; padding-right: 10px; color: var(--soft); }
+.status b { color: var(--wrong); font-weight: 500; }
+.status svg { animation: tick var(--t-arrive); }
+@keyframes tick { from { opacity: 0; scale: 0.6; } }
+
+@container screen (max-width: 680px) {
+  .page { gap: 10px; padding: 8px 6px 0; }
+  .page > header { flex-wrap: wrap; align-items: flex-start; gap: 6px 8px; }
+  .page > header > div:nth-child(2) { flex: 1 1 calc(100% - 60px); }
+  .page h1 { font-size: 26px; line-height: 44px; }
+  .page > header p { margin: 0; }
+  .status { padding-left: 4px; }
+  .status:empty { display: none; }
+}

@@ -17,8 +17,10 @@ const controls = {
   },
   /** Everything works again, and the sample starts over */
   reset() { modes.clear(); remember(); reset("sample"); location.reload(); },
-  /** A new account, to see onboarding and empty screens */
+  /** A new account, to see onboarding */
   newAccount() { modes.clear(); remember(); reset("new account"); location.reload(); },
+  /** Set up, but nothing found, sent or saved yet, to see every screen empty */
+  emptyAccount() { modes.clear(); remember(); reset("empty account"); location.reload(); },
   speed,
 };
 

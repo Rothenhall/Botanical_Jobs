@@ -3,13 +3,14 @@
 Shows whether better matches get more replies, and where everything stands.
 
 **Address:** `/pipeline/results`  
-**Built:** not yet
+**Built:** yes, in `src/features/pipeline/results`
 
 ## What it shows
 
 | Part | Call |
 |---|---|
 | All charts | `getResults` |
+| The daily limit, as a line on the chart by day | `getAgent` |
 
 ## What people can do
 
@@ -25,4 +26,5 @@ Shows whether better matches get more replies, and where everything stands.
 
 ## Rules
 
-- Every chart is also available as a table.
+- Every chart is also available as a table, and the arrow keys move along it.
+- Two of its colours differ from the mock-up. [DECISIONS.md](../DECISIONS.md) says why.

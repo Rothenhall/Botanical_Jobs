@@ -12,7 +12,7 @@ The first page: what the agent is doing now, and what needs you.
 | Current application | `getAgent`, and `listApplications` with `stage=applying`. Those with a `decisionId` are left out, because they wait for the person |
 | Four counts | `getOverview` |
 | Recent activity | `listActivity` |
-| Up next | `listApplications` with `stage=queued&sort=next` |
+| Up next, and its count | `listApplications` with `stage=queued&sort=next` |
 | Sent today | `listApplications` with `submitted=today` |
 | Coming up | `listApplications` with `due=true&sort=due` |
 | Needs you preview | `listDecisions` |

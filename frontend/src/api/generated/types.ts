@@ -178,6 +178,7 @@ export interface paths {
          *     - Coming up: `due=true&sort=due`
          *     - Submitted today: `submitted=today`
          *     - Finished: `stage=finished`
+         *     - The Pipeline as one list: `stage=applying&stage=applied&stage=reply&stage=interview`
          *     - "Heard back?": `checkIn=true`
          */
         get: operations["listApplications"];
@@ -554,8 +555,31 @@ export interface paths {
         /**
          * Finish setting up
          * @description Sets `onboardedAt` and starts the agent. Until then the frontend shows onboarding. Calling it again changes nothing.
+         *     `skip` lists the first matches the person turned down. They are skipped before the agent starts.
          */
         post: operations["completeOnboarding"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/onboarding/matches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Find the first jobs that fit
+         * @description Looks for jobs with the rules just saved, and answers with the best three or fewer. They wait in the queue: nothing is opened, filled in or sent before `completeOnboarding`.
+         *     It may take a while, so answer within 30 seconds with what there is. An empty list is a normal answer.
+         *     Calling it again before setup is finished replaces the earlier matches. After that it changes nothing.
+         */
+        post: operations["findFirstMatches"];
         delete?: never;
         options?: never;
         head?: never;
@@ -608,7 +632,7 @@ export interface paths {
         head?: never;
         /**
          * Change a fact
-         * @description Setting `value` also settles a conflict, and answers any open question that was waiting on it.
+         * @description Setting `value` also settles a conflict, clears `unsure` even when the value stays the same, and answers any open question that was waiting on it.
          */
         patch: operations["updateFact"];
         trace?: never;
@@ -731,7 +755,7 @@ export interface paths {
         /**
          * Upload a document
          * @description Answers once the file is stored, with the source still `processing`. Read `GET /sources/{id}` until it is `ready` or `failed`.
-         *     The first résumé becomes the default one.
+         *     The first résumé becomes the default one. If `profile.name` is still empty, the name on it is saved there.
          */
         post: operations["uploadDocument"];
         delete?: never;
@@ -928,8 +952,9 @@ export interface paths {
         put?: never;
         /**
          * Ask the agent
-         * @description Answers with both messages once the reply is complete. The agent may add a job or save a fact when asked to;
-         *     it never submits, skips or approves an application from the chat.
+         * @description Answers with both messages once the reply is complete. The agent may add a job, save a fact, pause or resume when
+         *     asked to; it never submits, skips or approves an application from the chat. Saves neither message when it fails, so
+         *     the person can send the same text again.
          */
         post: operations["sendMessage"];
         /**
@@ -1322,6 +1347,8 @@ export interface components {
             /** @example 30 days */
             value: string;
             source: components["schemas"]["SourceRef"];
+            /** @description `true` when the agent may have read it wrongly. The screens ask the person to check it. Always `false` for something the person typed. */
+            unsure: boolean;
             /** @description A different value found somewhere else. The agent uses neither until the person settles it. */
             conflict: {
                 value: string;
@@ -1387,14 +1414,44 @@ export interface components {
             /** @description One line. */
             description: string;
         };
+        /**
+         * @description One message. The parts under the text are shown in this order: `comparison`, `facts`, `quote`, `suggestedAnswer`,
+         *     `decisions`, `applications`, `screen`, `suggestions`. Messages from the person only have text.
+         */
         ChatMessage: {
             id: string;
             /** @enum {string} */
             from: "you" | "agent";
             /** @description Plain text. Paragraphs are separated by a blank line. */
             text: string;
-            /** @description Jobs to show under the text. */
+            /** @description A few numbers side by side, drawn as bars. */
+            comparison: {
+                /** @example Average match score */
+                title: string;
+                bars: {
+                    /** @example Interviews and offers */
+                    label: string;
+                    percent: number;
+                }[];
+            } | null;
+            /** @description Things to read as a small table, such as what is saved or what was sent. May be empty. */
+            facts: {
+                label: string;
+                value: string;
+            }[];
+            /** @description Something the person wrote earlier, such as a saved answer. */
+            quote: string | null;
+            /** @description Jobs to show under the text. May be empty. */
             applications: components["schemas"]["Application"][];
+            /** @description Open decisions to show under the text. May be empty. */
+            decisions: components["schemas"]["Decision"][];
+            /**
+             * @description A screen worth opening next. Shown as a button.
+             * @enum {string|null}
+             */
+            screen: "attention" | "pipeline" | "results" | "profile" | "preferences" | "formats" | null;
+            /** @description Questions that follow from this answer. Pressing one sends it. May be empty. */
+            suggestions: string[];
             /** @description An answer the person can use on an open question with one click. */
             suggestedAnswer: {
                 decisionId: string;
@@ -1657,8 +1714,8 @@ export interface operations {
     listApplications: {
         parameters: {
             query?: {
-                /** @description Only this stage. */
-                stage?: components["schemas"]["Stage"];
+                /** @description Only these stages. Repeat it for more than one: `stage=reply&stage=interview`. */
+                stage?: components["schemas"]["Stage"][];
                 /** @description Company or role contains this text, ignoring case. */
                 q?: string;
                 /** @description `true` for only the ones waiting on the person. */
@@ -2371,7 +2428,14 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @description Application ids from `findFirstMatches`. */
+                    skip?: string[];
+                };
+            };
+        };
         responses: {
             /** @description The profile, with `onboardedAt` set */
             200: {
@@ -2380,6 +2444,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProfileResponse"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    findFirstMatches: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Up to three applications, all `queued`, best match first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["Application"][];
+                    };
                 };
             };
             default: components["responses"]["Problem"];

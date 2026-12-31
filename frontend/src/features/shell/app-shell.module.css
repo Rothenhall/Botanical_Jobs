@@ -2,7 +2,10 @@
   position: relative; display: grid; height: 100dvh; max-width: 1720px; margin: auto; padding: 14px 16px 16px 12px; gap: 12px;
   grid: "nav bar" auto "nav frame" minmax(0, 1fr) / 84px minmax(0, 1fr);
 }
-.ground { object-fit: cover; opacity: 0.75; pointer-events: none; }
+/* The chat is beside the page. Where there is no room, it lies over it. */
+@media (min-width: 1001px) { .app[data-chat] { grid: "nav bar bar" auto "nav frame chat" minmax(0, 1fr) / 84px minmax(0, 1fr) auto; } }
+.ground { position: fixed; inset: 0; opacity: 0.75; pointer-events: none; }
+.ground img { object-fit: cover; }
 .frame { grid-area: frame; min-width: 0; padding: var(--gap); border-radius: 36px; background: var(--frame); box-shadow: inset 0 0 0 1px var(--line), 0 40px 90px rgb(0 0 0 / 0.55); }
 /* Screens lay themselves out by the size of this box, not of the window */
 .screen { container: screen / size; height: 100%; overflow: auto; border-radius: var(--radius-frame); scrollbar-width: none; }
@@ -13,4 +16,7 @@
 @media (max-width: 699px) {
   .app { grid: "bar" auto "frame" minmax(0, 1fr) "nav" auto / minmax(0, 1fr); gap: 8px; padding: 8px; }
   .frame { padding: 6px; border-radius: 28px; }
+  /* Covered by the chat, once it is there: nothing behind it can be reached */
+  .app[data-chat] .screen > * { visibility: hidden; transition: visibility 0s 0.34s; }
+  .app[data-chat] .screen h1 { visibility: visible; } /* the page keeps its name for screen readers */
 }

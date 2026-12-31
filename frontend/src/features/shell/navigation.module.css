@@ -1,5 +1,9 @@
 .nav { grid-area: nav; align-self: center; display: grid; gap: 4px; padding: 6px; border-radius: var(--radius-frame); background: var(--frame); box-shadow: inset 0 0 0 1px var(--line); }
-.agent { display: grid; place-items: center; height: 60px; }
+.agent { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 76px; padding: 0; border: 0; border-radius: var(--radius-panel); background: var(--p1); color: var(--ink); font-size: 13px; line-height: 1.2; cursor: pointer; transition: background-color var(--t-band), color var(--t-band), scale var(--t-press); }
+.agent:active { scale: 0.96; }
+.agent > i { transition: scale var(--t-pill); }
+.agent[aria-expanded="true"] { background: #fff; color: var(--dark); }
+@media (hover: hover) { .agent:hover > i { scale: 1.1; } }
 .nav a {
   position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 64px;
   border-radius: var(--radius-panel); color: var(--soft); font-size: 13px; line-height: 1.2; text-decoration: none; transition: color var(--t-band), scale var(--t-press);
@@ -7,11 +11,13 @@
 .nav a:is(:hover, [aria-current]) { color: #fff; }
 .nav a:active { scale: 0.96; }
 .highlight { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--p3); }
-.badge { position: absolute; top: 6px; left: calc(50% + 5px); min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--warn); color: #0a0a0b; font-size: 13px; font-weight: 600; line-height: 20px; text-align: center; }
+.badge { position: absolute; top: 6px; left: calc(50% + 5px); min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--warn); color: var(--dark); font-size: 13px; font-weight: 600; line-height: 20px; text-align: center; }
 
 @media (max-width: 699px) {
-  .nav { align-self: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 5px; border-radius: 24px; }
-  .agent { display: none; }
-  .nav a { min-height: 52px; gap: 3px; border-radius: 19px; }
+  .nav { align-self: auto; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; padding: 5px; border-radius: 24px; }
+  .nav :is(a, .agent) { min-height: 52px; gap: 3px; border-radius: 19px; }
+  .agent { order: 1; background: none; }
+  .agent > i { zoom: 0.65; }
+  .agent ~ a ~ a ~ a { order: 2; } /* the agent sits in the middle */
   .badge { top: 3px; }
 }

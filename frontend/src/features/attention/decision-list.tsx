@@ -7,9 +7,11 @@ import { Rows } from "@/components/paged-list/rows";
 import { Row } from "@/components/row/row";
 import { Segmented } from "@/components/segmented/segmented";
 import { dayInSentence, isSoon, names } from "@/lib/format";
+import { takeOff } from "@/lib/fly";
 import { routes } from "@/lib/routes";
 import { useFit } from "@/lib/use-fit";
-import { effort, filtered, type Decision } from "./decisions";
+import { filtered } from "@/lib/open-decision";
+import { effort, type Decision } from "./decisions";
 import styles from "./needs-attention.module.css";
 import type { Inbox } from "./use-inbox";
 
@@ -23,7 +25,7 @@ export function DecisionList({ inbox: { all, decisions, show, at, gone, select, 
   const quick = current.kind === "question" && (current.options.length > 0 || current.conflict);
 
   return (
-    <section className={styles.list} aria-label="Open decisions">
+    <section data-panel className={styles.list} aria-label="Open decisions">
       <h1>Needs attention</h1>
       <p className={styles.sum}>{gone ? "The one you followed is already settled." : effort(all)}</p>
       <Segmented label="Show" className={styles.filter} value={show} onChange={setShow} options={[
@@ -32,7 +34,7 @@ export function DecisionList({ inbox: { all, decisions, show, at, gone, select, 
       <div ref={box} className={styles.rows} style={{ "--rows": size } as CSSProperties}>
         {fits > 0 && <Rows key={`${show}-${page}`} name="Open decisions" from={turned?.since === current.id ? turned.from : 0} items={decisions.slice((page - 1) * size, page * size)} row={(decision) => (
           <Row href={routes.decision(decision.id)} current={decision.id === current.id} title={decision.title} picture={<CoverStack ids={decision.applications.map((a) => a.id)} />}
-            onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); select(decisions.indexOf(decision)); }}
+            onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); takeOff(decision.id, event.currentTarget.querySelector("img")); select(decisions.indexOf(decision)); }}
             detail={<>{decision.postponed ? "Put off. " : isSoon(decision.closesAt) && <em className={styles.soon}>Closes {dayInSentence(decision.closesAt)}. </em>}{names(decision.applications.map((a) => a.company))}</>} />
         )} />}
       </div>

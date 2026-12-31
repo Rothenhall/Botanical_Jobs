@@ -3,7 +3,7 @@
 Everything about one application, including exactly what was sent.
 
 **Address:** `/pipeline/[id]`, a panel beside the board  
-**Built:** not yet
+**Built:** yes, in `src/features/pipeline/details.tsx`
 
 ## What it shows
 
@@ -31,6 +31,10 @@ Everything about one application, including exactly what was sent.
 - Not found
 
 ## Rules
+
+- It is drawn by the Pipeline's layout, so the board stays as it was behind it, and Back closes it.
+- Beside the board on wide screens, over it on narrow ones. On a phone, pulling the top edge down closes it.
+- **Practise with the agent** opens the chat and asks for help with this company.
 
 - Label the person's own submissions **Submitted by you**.
 - Show why the agent picked the job, and what might not fit.

@@ -30,8 +30,8 @@ export function Today() {
       {isError && !data
         ? <p className={styles.failed} role="alert">Today’s counts didn’t load. <Button icon="again" busy={isFetching} onClick={() => refetch()}>Try again</Button></p>
         : tiles.map(({ look, label, short, value, art, href }) => (
-          <Link key={label} className={classes(styles.tile, look)} href={href} aria-busy={value === undefined}>
-            <b>{value === undefined ? <Bone width={34} height={34} /> : <RollingNumber value={value} />}</b>
+          <Link key={label} data-panel className={classes(styles.tile, look)} href={href} aria-busy={value === undefined}>
+            <b>{value === undefined ? <Bone width={34} height={34} /> : <RollingNumber value={value} from={0} />}</b>
             <span>{short ? <><span className={styles.long}>{label}</span><span className={styles.short}>{short}</span></> : label}</span>
             <Image src={art} alt="" width={116} height={116} />
           </Link>

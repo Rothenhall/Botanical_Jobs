@@ -13,7 +13,7 @@
 @media (hover: none) { .keys { visibility: hidden; } }
 
 /* The decision on screen: a tab with a curved foot, joined to a sheet */
-.case { display: grid; min-width: 0; min-height: 0; grid: auto minmax(0, 1fr) / auto minmax(0, 1fr); }
+.case { touch-action: pan-y; display: grid; min-width: 0; min-height: 0; grid: auto minmax(0, 1fr) / auto minmax(0, 1fr); }
 .case:focus { outline: 0; }
 .heading { position: relative; display: flex; align-items: center; gap: 18px; min-width: 0; padding: 16px 36px 8px 20px; border-radius: var(--radius-frame) var(--radius-frame) 0 0; background: var(--p1); }
 .heading > span { width: 60px; height: 60px; }
@@ -27,22 +27,22 @@
 .sheet { position: relative; grid-column: 1 / -1; min-height: 0; overflow: hidden; border-radius: 0 var(--radius-frame) var(--radius-frame) var(--radius-frame); background: var(--p1); }
 .moving { display: grid; height: 100%; gap: 12px; padding: 12px; grid: minmax(0, 1fr) / minmax(0, 1fr) 264px; }
 
-.item { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 26px 28px; overflow-y: auto; border-radius: var(--radius-panel); background: var(--p2); scrollbar-width: none; }
+.item { touch-action: pan-y; display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 26px 28px; overflow-y: auto; border-radius: var(--radius-panel); background: var(--p2); scrollbar-width: none; }
 .item h2 { max-width: 26ch; font-size: clamp(22px, 2.6cqw, 30px); line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
 .item > p { max-width: 62ch; color: var(--soft); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; }
 .actions .next { flex: 1; min-width: 200px; }
 .next { color: var(--soft); }
-.item .wrong { color: #ff9b90; }
+.item .wrong { color: var(--wrong); }
 
 /* Question */
 .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
 .picks button { min-width: 0; padding: 13px 16px; border: 0; border-radius: var(--radius-inner); background: var(--p3); color: var(--soft); font-size: 14px; line-height: 1.4; text-align: start; cursor: pointer; transition: background-color var(--t-hoverIn), scale var(--t-press); }
-.picks button:hover { background: #3a3b42; }
+.picks button:hover { background: var(--hover); }
 .picks button:active { scale: 0.98; }
 .picks b { display: block; color: var(--ink); font-size: 16px; font-weight: 500; }
 .picks span { display: block; overflow-wrap: anywhere; }
-.picks [aria-pressed="true"] { background: #fff; color: #4c4d52; } .picks [aria-pressed="true"] b { color: #0a0a0b; }
+.picks [aria-pressed="true"] { background: #fff; color: var(--paper-soft); } .picks [aria-pressed="true"] b { color: var(--dark); }
 .answer { flex: none; width: 100%; padding: 14px 16px; border: 1px solid transparent; border-radius: var(--radius-inner); background: var(--p1); line-height: 1.55; resize: none; transition: border-color var(--t-field); }
 .answer::placeholder { color: var(--soft); opacity: 1; }
 .answer:hover { border-color: rgb(255 255 255 / 0.16); }
@@ -87,7 +87,6 @@
 .jobs b { display: block; color: var(--ink); font-size: 15px; font-weight: 500; }
 .more { padding-left: 8px; color: var(--soft); }
 .other { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-.reasons { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
 
 /* Nothing to do, or nothing loaded */
 .whole { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; height: 100%; padding: 34px; border-radius: var(--radius-frame); background: var(--p1); }
@@ -112,6 +111,11 @@
   .list h1 { padding: 12px 18px; font-size: 28px; }
   .sum, .rows, .foot { display: none; }
   .filter { margin: 10px; }
+}
+/* Beside the chat on a short laptop: the buttons take less room, so none is cut off */
+@container screen (min-width: 681px) and (max-width: 940px) and (max-height: 580px) {
+  .aside { gap: 8px; } .steps li { min-height: 28px; }
+  .other { gap: 6px; } .other svg { display: none; } .other > * { min-height: 40px; padding-inline: 13px; font-size: 14px; }
 }
 @container screen (max-width: 680px) {
   .inbox { gap: 6px; }

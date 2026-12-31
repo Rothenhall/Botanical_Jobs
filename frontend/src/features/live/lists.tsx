@@ -10,6 +10,7 @@ import { Icon, type IconName } from "@/components/icon/icon";
 import { PagedList } from "@/components/paged-list/paged-list";
 import { Row } from "@/components/row/row";
 import { clock, day, dayInSentence, isSoon, names, pay, when } from "@/lib/format";
+import { takeOff } from "@/lib/fly";
 import { routes } from "@/lib/routes";
 import styles from "./lists.module.css";
 
@@ -18,7 +19,7 @@ type Head = { head: ReactNode };
 export const NeedsYouList = ({ head }: Head) => (
   <PagedList name="Needs attention" head={head} query={queries.decisions} empty="Nothing needs you right now."
     row={(decision: Schemas["Decision"]) => (
-      <Row href={routes.decision(decision.id)} picture={<CoverStack ids={decision.applications.map((a) => a.id)} />} title={decision.title}
+      <Row href={routes.decision(decision.id)} onClick={(event) => takeOff(decision.id, event.currentTarget.querySelector("img"))} picture={<CoverStack ids={decision.applications.map((a) => a.id)} />} title={decision.title}
         detail={<>{decision.postponed ? "Put off. " : isSoon(decision.closesAt) && <em className={styles.soon}>Closes {dayInSentence(decision.closesAt)}. </em>}{names(decision.applications.map((a) => a.company))}</>} />
     )} />
 );
@@ -40,7 +41,7 @@ export function UpNextList({ head }: Head) {
     done: ({ company }) => `The agent won’t apply to ${company}.`,
   });
   return (
-    <PagedList name="Up next" head={head} query={(page) => queries.applications({ stage: "queued", sort: "next", ...page })} empty="Nothing is lined up. The agent looks for more on its next run."
+    <PagedList name="Up next" head={head} query={(page) => queries.applications({ stage: ["queued"], sort: "next", ...page })} empty="Nothing is lined up. The agent looks for more on its next run."
       row={(job: Schemas["Application"]) => (
         <div className={styles.removable} data-removing={(remove.isPending && remove.variables.id === job.id) || undefined}>
           <Row href={routes.application(job.id)} picture={<Cover id={job.id} />} title={job.company} detail={[job.score !== null && `${job.score}% match`, (job.pay && pay(job.pay)) ?? "Pay not listed"].filter(Boolean).join(", ")} />

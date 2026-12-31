@@ -4,17 +4,16 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { queries } from "@/api/queries";
-import { filtered, type Decision, type Show } from "./decisions";
+import { filtered, showIn, type Show } from "@/lib/open-decision";
+import type { Decision } from "./decisions";
 
 // One call for all of them: the counts, the time left and "next" need the whole list, and it is short.
 export const everyDecision = queries.decisions({ pageSize: 100 });
 
-const isShow = (value: string | null): value is Show => value === "all" || value === "questions" || value === "steps";
-
 /** The open decisions, and which one is on screen. The choice lives in the address, so a link or a reload shows the same one. */
 export function useInbox() {
   const list = useQuery(everyDecision), client = useQueryClient(), address = useSearchParams();
-  const asked = address.get("decision"), showing = address.get("show"), show: Show = isShow(showing) ? showing : "all";
+  const asked = address.get("decision"), show = showIn(address);
   const [last, setLast] = useState({ place: 0, from: 1 });
 
   const all = list.data?.items ?? [], decisions = filtered(all, show), found = decisions.findIndex((d) => d.id === asked);

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Botanical Jobs API
-  version: 0.2.0
+  version: 0.5.0
   description: |
     The one description of every call between the Botanical Jobs frontend and its backend.
     Screens, sample data and the backend all follow this file. Change this file first, always.
@@ -188,11 +188,12 @@ paths:
         - Coming up: `due=true&sort=due`
         - Submitted today: `submitted=today`
         - Finished: `stage=finished`
+        - The Pipeline as one list: `stage=applying&stage=applied&stage=reply&stage=interview`
         - "Heard back?": `checkIn=true`
       x-status: mock
       x-screens: [live, pipeline]
       parameters:
-        - { name: stage, in: query, description: Only this stage., schema: { $ref: '#/components/schemas/Stage' } }
+        - { name: stage, in: query, description: 'Only these stages. Repeat it for more than one: `stage=reply&stage=interview`.', schema: { type: array, items: { $ref: '#/components/schemas/Stage' } } }
         - { name: q, in: query, description: 'Company or role contains this text, ignoring case.', schema: { type: string } }
         - { name: needsAttention, in: query, description: '`true` for only the ones waiting on the person.', schema: { type: boolean } }
         - { name: submitted, in: query, description: Only those submitted today., schema: { type: string, enum: [today] } }
@@ -600,13 +601,39 @@ paths:
       tags: [Profile]
       operationId: completeOnboarding
       summary: Finish setting up
-      description: Sets `onboardedAt` and starts the agent. Until then the frontend shows onboarding. Calling it again changes nothing.
+      description: |
+        Sets `onboardedAt` and starts the agent. Until then the frontend shows onboarding. Calling it again changes nothing.
+        `skip` lists the first matches the person turned down. They are skipped before the agent starts.
       x-status: mock
       x-screens: [onboarding]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                skip: { type: array, maxItems: 3, items: { type: string }, description: Application ids from `findFirstMatches`. }
       responses:
         '200':
           description: The profile, with `onboardedAt` set
           content: { application/json: { schema: { $ref: '#/components/schemas/ProfileResponse' } } }
+        default: { $ref: '#/components/responses/Problem' }
+  /onboarding/matches:
+    post:
+      tags: [Profile]
+      operationId: findFirstMatches
+      summary: Find the first jobs that fit
+      description: |
+        Looks for jobs with the rules just saved, and answers with the best three or fewer. They wait in the queue: nothing is opened, filled in or sent before `completeOnboarding`.
+        It may take a while, so answer within 30 seconds with what there is. An empty list is a normal answer.
+        Calling it again before setup is finished replaces the earlier matches. After that it changes nothing.
+      x-status: mock
+      x-screens: [onboarding]
+      responses:
+        '200':
+          description: Up to three applications, all `queued`, best match first
+          content: { application/json: { schema: { type: object, required: [items], properties: { items: { type: array, maxItems: 3, items: { $ref: '#/components/schemas/Application' } } } } } }
         default: { $ref: '#/components/responses/Problem' }
   /facts:
     get:
@@ -652,7 +679,7 @@ paths:
       tags: [Profile]
       operationId: updateFact
       summary: Change a fact
-      description: Setting `value` also settles a conflict, and answers any open question that was waiting on it.
+      description: Setting `value` also settles a conflict, clears `unsure` even when the value stays the same, and answers any open question that was waiting on it.
       x-status: mock
       x-screens: [profile, onboarding]
       requestBody:
@@ -851,7 +878,7 @@ paths:
       summary: Upload a document
       description: |
         Answers once the file is stored, with the source still `processing`. Read `GET /sources/{id}` until it is `ready` or `failed`.
-        The first résumé becomes the default one.
+        The first résumé becomes the default one. If `profile.name` is still empty, the name on it is saved there.
       x-status: mock
       x-screens: [profile, onboarding]
       requestBody:
@@ -1104,8 +1131,9 @@ paths:
       operationId: sendMessage
       summary: Ask the agent
       description: |
-        Answers with both messages once the reply is complete. The agent may add a job or save a fact when asked to;
-        it never submits, skips or approves an application from the chat.
+        Answers with both messages once the reply is complete. The agent may add a job, save a fact, pause or resume when
+        asked to; it never submits, skips or approves an application from the chat. Saves neither message when it fails, so
+        the person can send the same text again.
       x-status: mock
       x-screens: [chat]
       requestBody:
@@ -1523,12 +1551,13 @@ components:
         name: { type: string, examples: [resume_2026.pdf, Entered by you] }
     Fact:
       type: object
-      required: [id, label, value, source, conflict]
+      required: [id, label, value, source, unsure, conflict]
       properties:
         id: { type: string }
         label: { type: string, examples: [Notice period] }
         value: { type: string, examples: [30 days] }
         source: { $ref: '#/components/schemas/SourceRef' }
+        unsure: { type: boolean, description: '`true` when the agent may have read it wrongly. The screens ask the person to check it. Always `false` for something the person typed.' }
         conflict:
           description: A different value found somewhere else. The agent uses neither until the person settles it.
           oneOf:
@@ -1596,12 +1625,44 @@ components:
 
     ChatMessage:
       type: object
-      required: [id, from, text, applications, suggestedAnswer, at]
+      description: |
+        One message. The parts under the text are shown in this order: `comparison`, `facts`, `quote`, `suggestedAnswer`,
+        `decisions`, `applications`, `screen`, `suggestions`. Messages from the person only have text.
+      required: [id, from, text, comparison, facts, quote, suggestedAnswer, decisions, applications, screen, suggestions, at]
       properties:
         id: { type: string }
         from: { type: string, enum: [you, agent] }
         text: { type: string, description: Plain text. Paragraphs are separated by a blank line. }
-        applications: { type: array, items: { $ref: '#/components/schemas/Application' }, description: Jobs to show under the text. }
+        comparison:
+          description: A few numbers side by side, drawn as bars.
+          oneOf:
+            - type: object
+              required: [title, bars]
+              properties:
+                title: { type: string, examples: [Average match score] }
+                bars:
+                  type: array
+                  items:
+                    type: object
+                    required: [label, percent]
+                    properties:
+                      label: { type: string, examples: [Interviews and offers] }
+                      percent: { type: integer, minimum: 0, maximum: 100 }
+            - type: 'null'
+        facts:
+          type: array
+          description: Things to read as a small table, such as what is saved or what was sent. May be empty.
+          items:
+            type: object
+            required: [label, value]
+            properties:
+              label: { type: string }
+              value: { type: string }
+        quote: { type: [string, 'null'], description: 'Something the person wrote earlier, such as a saved answer.' }
+        applications: { type: array, items: { $ref: '#/components/schemas/Application' }, description: Jobs to show under the text. May be empty. }
+        decisions: { type: array, items: { $ref: '#/components/schemas/Decision' }, description: Open decisions to show under the text. May be empty. }
+        screen: { type: [string, 'null'], enum: [attention, pipeline, results, profile, preferences, formats, null], description: A screen worth opening next. Shown as a button. }
+        suggestions: { type: array, items: { type: string }, description: Questions that follow from this answer. Pressing one sends it. May be empty. }
         suggestedAnswer:
           description: An answer the person can use on an open question with one click.
           oneOf:

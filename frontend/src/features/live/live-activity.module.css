@@ -17,7 +17,7 @@
 }
 /* One list, chosen above it */
 @container screen (max-width: 680px) {
-  .live { grid: "stage" auto "today" auto "tabs" auto "list" minmax(0, 1fr) / minmax(0, 1fr); min-height: 440px; gap: 6px; }
+  .live { grid: "stage" auto "today" auto "tabs" auto "list" minmax(0, 1fr) / minmax(0, 1fr); min-height: 400px; gap: 6px; }
   .phoneTabs { grid-area: tabs; display: flex; }
   .phoneTabs button { padding-inline: 6px; font-size: 14px; }
   .needs, .middle { grid-area: list; }

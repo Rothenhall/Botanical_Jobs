@@ -22,5 +22,5 @@ interface Props {
 export function Row({ picture, title, detail, aside, tone, href, current, onClick }: Props) {
   const inside = <>{picture}<span className={styles.text}><b className={classes(!detail && styles.sentence)}>{title}</b>{detail && <span>{detail}</span>}</span>{aside && <span className={styles.aside}>{aside}</span>}</>;
   const look = classes(styles.row, tone === "warn" && styles.warn);
-  return href ? <Link className={classes(look, styles.link)} href={href} onClick={onClick} aria-current={current || undefined}>{inside}</Link> : <div className={look}>{inside}</div>;
+  return href ? <Link data-fill className={classes(look, styles.link)} href={href} onClick={onClick} aria-current={current || undefined}>{inside}</Link> : <div className={look}>{inside}</div>;
 }

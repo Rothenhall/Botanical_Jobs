@@ -1,0 +1,7 @@
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.option { padding: 13px 16px; border: 0; border-radius: var(--radius-inner); background: var(--p3); color: var(--soft); font-size: 14px; line-height: 1.4; text-align: start; cursor: pointer; transition: color var(--t-hoverIn), scale var(--t-press); }
+.option:active { scale: 0.98; }
+.option b { display: block; color: var(--ink); font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }
+.option span { display: block; overflow-wrap: anywhere; }
+.option[aria-pressed="true"] { color: var(--paper-soft); }
+.option[aria-pressed="true"] b { color: var(--dark); }
